@@ -1,106 +1,89 @@
-<div class="min-h-screen bg-white">
-    {{-- Header --}}
-    <div class="bg-gradient-to-r from-blue-700 to-blue-600 text-white py-12 px-4">
-        <div class="max-w-6xl mx-auto">
-            <nav class="flex items-center space-x-2 text-blue-100 text-sm mb-4">
-                <a href="{{ route('home') }}" class="hover:text-white transition-colors">Home</a>
-                <span>/</span>
-                <span class="text-white">Agenda</span>
-            </nav>
-            <h1 class="text-4xl font-bold">Agenda Kegiatan</h1>
-            <p class="text-blue-100 mt-2">Jadwal dan kegiatan sekolah terbaru</p>
+<div style="background:#F0F9FF;min-height:100vh;">
+
+    {{-- PAGE HERO --}}
+    <div class="page-hero">
+        <div class="relative z-10 px-6 mx-auto max-w-7xl">
+            <div class="breadcrumb">
+                <a href="{{ route('home') }}">Beranda</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Agenda</span>
+            </div>
+            <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:white;margin:0 0 8px;">Agenda Kegiatan</h1>
+            <p style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.7);font-size:15px;">Jadwal dan kegiatan sekolah terkini</p>
         </div>
     </div>
 
-    {{-- Filter Tabs --}}
-    <div class="max-w-6xl mx-auto px-4 pt-8">
-        <div class="flex flex-wrap gap-3">
+    <div class="max-w-5xl px-6 py-12 mx-auto">
+
+        {{-- Filter Tabs --}}
+        <div class="flex flex-wrap gap-3 mb-10 reveal">
             <button wire:click="$set('filter', 'all')"
-                class="px-5 py-2 rounded-full text-sm font-semibold transition
-                    {{ $filter === 'all' ? 'bg-blue-600 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
+                    class="px-5 py-2 text-sm font-bold transition-all rounded-full"
+                    style="font-family:'Plus Jakarta Sans',sans-serif;{{ $filter === 'all' ? 'background:#0EA5E9;color:white;box-shadow:0 4px 12px rgba(14,165,233,0.3);' : 'background:white;color:#475569;border:1.5px solid rgba(14,165,233,0.15);' }}">
                 Semua
             </button>
             <button wire:click="$set('filter', 'upcoming')"
-                class="px-5 py-2 rounded-full text-sm font-semibold transition
-                    {{ $filter === 'upcoming' ? 'bg-blue-600 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
-                <i class="fas fa-clock mr-1"></i> Mendatang
+                    class="px-5 py-2 text-sm font-bold transition-all rounded-full"
+                    style="font-family:'Plus Jakarta Sans',sans-serif;{{ $filter === 'upcoming' ? 'background:#0EA5E9;color:white;box-shadow:0 4px 12px rgba(14,165,233,0.3);' : 'background:white;color:#475569;border:1.5px solid rgba(14,165,233,0.15);' }}">
+                <i class="mr-1 fas fa-clock"></i> Mendatang
             </button>
             <button wire:click="$set('filter', 'completed')"
-                class="px-5 py-2 rounded-full text-sm font-semibold transition
-                    {{ $filter === 'completed' ? 'bg-gray-600 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
-                <i class="fas fa-check mr-1"></i> Selesai
+                    class="px-5 py-2 text-sm font-bold transition-all rounded-full"
+                    style="font-family:'Plus Jakarta Sans',sans-serif;{{ $filter === 'completed' ? 'background:#64748B;color:white;' : 'background:white;color:#475569;border:1.5px solid rgba(14,165,233,0.15);' }}">
+                <i class="mr-1 fas fa-check"></i> Selesai
             </button>
         </div>
-    </div>
 
-    {{-- Agenda List --}}
-    <div class="max-w-6xl mx-auto px-4 py-8 pb-20">
-        <div class="space-y-4" wire:loading.class="opacity-50 transition-opacity">
+        {{-- Agenda List --}}
+        <div class="pb-16 space-y-3" wire:loading.class="transition-opacity opacity-50">
             @forelse($agendas as $agenda)
                 @php
-                    $borderColor = [
-                        'upcoming'  => 'border-blue-500',
-                        'completed' => 'border-gray-400',
-                    ];
-                    $badgeClasses = [
-                        'upcoming'  => 'bg-blue-100 text-blue-800',
-                        'completed' => 'bg-gray-100 text-gray-700',
-                    ];
-                    $statusLabels = [
-                        'upcoming'  => 'Mendatang',
-                        'completed' => 'Selesai',
-                    ];
-                    $showTime = $agenda->formatted_time && $agenda->formatted_time !== '00:00';
+                    $isUpcoming = $agenda->status === 'upcoming';
+                    $showTime   = $agenda->formatted_time && $agenda->formatted_time !== '00:00';
                 @endphp
-
-                <div class="bg-white border-l-4 {{ $borderColor[$agenda->status] ?? 'border-gray-400' }} p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
-                    <div class="flex justify-between items-start gap-4 flex-col sm:flex-row">
+                <div class="agenda-item reveal">
+                    <div class="flex flex-col items-start justify-between gap-4 sm:flex-row">
                         <div class="flex-1">
-                            <h3 class="font-bold text-lg text-gray-900 mb-2">{{ $agenda->title }}</h3>
-
-                            <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-3">
+                            <h3 class="mb-2" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:#0C4A6E;">{{ $agenda->title }}</h3>
+                            <div class="flex flex-wrap gap-4 mb-3" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;color:#64748B;">
                                 <span class="flex items-center gap-1.5">
-                                    <i class="fas fa-calendar text-blue-600"></i>
+                                    <i class="fas fa-calendar" style="color:#0EA5E9;"></i>
                                     {{ $agenda->event_date->format('d M Y') }}
                                 </span>
-
                                 @if($showTime)
                                     <span class="flex items-center gap-1.5">
-                                        <i class="fas fa-clock text-blue-600"></i>
+                                        <i class="fas fa-clock" style="color:#0EA5E9;"></i>
                                         {{ $agenda->formatted_time }} WIB
                                     </span>
                                 @endif
-
                                 @if($agenda->location)
                                     <span class="flex items-center gap-1.5">
-                                        <i class="fas fa-map-marker-alt text-red-500"></i>
+                                        <i class="fas fa-map-marker-alt" style="color:#0EA5E9;"></i>
                                         {{ $agenda->location }}
                                     </span>
                                 @endif
                             </div>
-
                             @if($agenda->description)
-                                <p class="text-gray-600 text-sm leading-relaxed">
+                                <p class="text-sm" style="font-family:'Inter',sans-serif;color:#64748B;line-height:1.75;">
                                     {{ Str::limit($agenda->description, 200) }}
                                 </p>
                             @endif
                         </div>
-
-                        <span class="shrink-0 inline-block px-4 py-2 text-xs font-bold rounded-full whitespace-nowrap
-                            {{ $badgeClasses[$agenda->status] ?? 'bg-gray-100 text-gray-700' }}">
-                            {{ $statusLabels[$agenda->status] ?? ucfirst($agenda->status) }}
+                        <span class="shrink-0 text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap"
+                              style="font-family:'Plus Jakarta Sans',sans-serif;{{ $isUpcoming ? 'background:#E0F2FE;color:#0369A1;' : 'background:#F1F5F9;color:#94A3B8;' }}">
+                            {{ $isUpcoming ? 'Mendatang' : 'Selesai' }}
                         </span>
                     </div>
                 </div>
             @empty
-                <div class="bg-gray-50 p-12 rounded-xl text-center">
-                    <i class="fas fa-calendar-times text-4xl text-gray-300 mb-4"></i>
-                    <p class="text-gray-500 font-medium text-lg">Tidak ada agenda untuk kategori ini</p>
+                <div class="p-12 text-center rounded-2xl" style="background:white;border:1px solid rgba(14,165,233,0.08);">
+                    <i class="mb-4 text-4xl fas fa-calendar-times" style="color:rgba(14,165,233,0.2);"></i>
+                    <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:#64748B;">Tidak ada agenda untuk kategori ini</p>
                 </div>
             @endforelse
         </div>
 
-        <div class="mt-8">
+        <div class="mt-4">
             {{ $agendas->links() }}
         </div>
     </div>

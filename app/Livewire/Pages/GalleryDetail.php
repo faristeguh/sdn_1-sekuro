@@ -15,15 +15,21 @@ class GalleryDetail extends Component
     {
         $gallery = GalleryModel::where('slug', $this->slug)->firstOrFail();
 
-        // ✅ Hapus $allCategories — tidak dipakai di blade, query sia-sia
         $relatedGalleries = GalleryModel::where('slug', '!=', $this->slug)
             ->where('category', $gallery->category)
             ->limit(3)
             ->get();
 
+        // Ambil semua kategori yang ada (Opsi 2)
+        $categories = GalleryModel::distinct('category')
+            ->whereNotNull('category')
+            ->pluck('category')
+            ->toArray();
+
         return view('livewire.pages.gallery-detail', [
             'gallery'          => $gallery,
             'relatedGalleries' => $relatedGalleries,
+            'categories'       => $categories,
         ]);
     }
 }

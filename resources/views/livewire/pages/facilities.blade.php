@@ -1,103 +1,94 @@
-<div>
-<!-- Breadcrumb -->
-<div class="pt-8 pb-8 bg-linear-to-r from-blue-700 to-blue-600">
-    <div class="container mx-auto px-6">
-        <nav class="flex items-center space-x-2 text-white text-sm mb-4">
-            <a href="{{ route('home') }}" class="hover:underline">Home</a>
-            <span>/</span>
-            <span>Fasilitas</span>
-        </nav>
-        <h1 class="font-display text-4xl font-bold text-white">Fasilitas Unggulan</h1>
-        <p class="text-white/90 mt-2">Prasarana modern dan lengkap untuk mendukung pembelajaran optimal</p>
-    </div>
-</div>
+<div style="background:#F0F9FF;min-height:100vh;">
 
-<!-- Facilities Section -->
-<section class="py-20 bg-white">
-    <div class="container mx-auto px-6">
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @forelse($facilities as $facility)
-                <a href="{{ route('facility.detail', $facility->slug) }}" class="facility-card group block rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100">
-                    {{-- Image / Icon Area --}}
-                    <div class="relative h-56 bg-linear-to-br from-blue-100 to-blue-50 flex items-center justify-center overflow-hidden">
-                        @if($facility->image)
-                            <img src="{{ asset('storage/' . $facility->image) }}"
-                                alt="{{ $facility->name }}"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        @else
-                            {{-- ✅ Pakai icon dari database, fallback ke fa-building jika kosong --}}
-                            <div class="flex flex-col items-center justify-center gap-3">
-                                <div class="w-20 h-20 rounded-full bg-blue-600/10 flex items-center justify-center group-hover:bg-blue-600/20 transition">
-                                    <i class="{{ $facility->icon ?? 'fas fa-building' }} text-4xl text-blue-600 group-hover:scale-110 transition-transform duration-300"></i>
-                                </div>
-                            </div>
-                        @endif
-                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
-                    </div>
-
-                    {{-- Content --}}
-                    <div class="p-6 bg-white group-hover:bg-blue-50 transition">
-                        {{-- Icon + Name --}}
-                        <div class="flex items-center gap-3 mb-3">
-                            @if($facility->icon)
-                                <span class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
-                                    <i class="{{ $facility->icon }} text-blue-600 text-sm"></i>
-                                </span>
-                            @endif
-                            <h3 class="font-display text-xl font-bold text-gray-900 group-hover:text-blue-700 transition">
-                                {{ $facility->name }}
-                            </h3>
-                        </div>
-
-                        <p class="text-gray-600 leading-relaxed text-sm mb-4">
-                            {{ Str::limit($facility->description, 120) }}
-                        </p>
-
-                        {{-- Kondisi badge --}}
-                        @if($facility->kondisi)
-                            @php
-                                $kondisiMap = [
-                                    'tersedia'  => ['bg-green-100 text-green-700',  'fas fa-check-circle', 'Tersedia'],
-                                    'perbaikan' => ['bg-yellow-100 text-yellow-700', 'fas fa-tools',        'Perbaikan'],
-                                    'belum_ada' => ['bg-red-100 text-red-700',       'fas fa-times-circle', 'Belum Ada'],
-                                    'akan_ada'  => ['bg-blue-100 text-blue-700',     'fas fa-clock',        'Akan Ada'],
-                                ];
-                                $k = $kondisiMap[$facility->kondisi] ?? ['bg-gray-100 text-gray-600', 'fas fa-info-circle', $facility->kondisi];
-                            @endphp
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold {{ $k[0] }} mb-4">
-                                <i class="{{ $k[1] }}"></i> {{ $k[2] }}
-                            </span>
-                        @endif
-
-                        <div class="flex items-center text-blue-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">
-                            Lihat Detail
-                            <i class="fas fa-arrow-right ml-2"></i>
-                        </div>
-                    </div>
-                </a>
-            @empty
-                <div class="col-span-full bg-linear-to-br from-blue-50 to-blue-100 p-12 rounded-2xl text-center">
-                    <i class="fas fa-building text-5xl text-blue-300 mb-4"></i>
-                    <p class="text-gray-600 text-lg font-semibold">Belum ada fasilitas yang ditambahkan</p>
-                    <p class="text-gray-500 text-sm mt-2">Data fasilitas sedang dalam proses pembaruan</p>
-                </div>
-            @endforelse
+    {{-- PAGE HERO --}}
+    <div class="page-hero">
+        <div class="relative z-10 px-6 mx-auto max-w-7xl">
+            <div class="breadcrumb">
+                <a href="{{ route('home') }}">Beranda</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Fasilitas</span>
+            </div>
+            <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:white;margin:0 0 8px;">Fasilitas Sekolah</h1>
+            <p style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.7);font-size:15px;">Sarana dan prasarana lengkap untuk mendukung proses belajar mengajar</p>
         </div>
     </div>
-</section>
 
-<!-- CTA Section -->
-<section class="py-20 bg-linear-to-r from-blue-700 to-blue-600 text-white">
-    <div class="container mx-auto px-6 text-center">
-        <h2 class="font-display text-4xl font-bold mb-6">Kunjungi Sekolah Kami</h2>
-        <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
-            Lihat langsung semua fasilitas modern kami dan bagaimana kami menciptakan lingkungan belajar yang inspiratif.
-        </p>
-        <a href="https://wa.me/628123456789"
-            class="inline-block bg-yellow-300 hover:bg-yellow-400 text-gray-900 font-bold py-4 px-8 rounded-xl shadow-lg transition-all hover:-translate-y-1">
-            Hubungi Kami
-            <span class="ml-2">→</span>
-        </a>
-    </div>
-</section>
+    <section class="py-14">
+        <div class="px-6 mx-auto max-w-7xl">
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                @forelse($facilities as $facility)
+                    <a href="{{ route('facility.detail', $facility->slug) }}" class="block facility-card group reveal delay-{{ ($loop->index % 3 + 1) * 100 }}">
+                        {{-- Image --}}
+                        <div class="relative overflow-hidden" style="height:210px;">
+                            @if($facility->image)
+                                <img src="{{ asset('storage/' . $facility->image) }}" alt="{{ $facility->name }}"
+                                     class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105">
+                            @else
+                                <div class="flex flex-col items-center justify-center w-full h-full gap-3" style="background:linear-gradient(135deg,#E0F2FE,#F0F9FF);">
+                                    <div class="flex items-center justify-center transition-transform duration-300 w-14 h-14 rounded-xl group-hover:scale-110"
+                                         style="background:rgba(14,165,233,0.1);">
+                                        <i class="{{ $facility->icon ?? 'fas fa-building' }} text-2xl" style="color:#0EA5E9;"></i>
+                                    </div>
+                                </div>
+                            @endif
+
+                            {{-- Kondisi badge --}}
+                            @if($facility->kondisi)
+                                @php
+                                    $kondisiMap = [
+                                        'tersedia'  => ['background:#22C55E;color:white;', 'fas fa-check-circle', 'Tersedia'],
+                                        'perbaikan' => ['background:#F59E0B;color:white;',  'fas fa-tools',        'Perbaikan'],
+                                        'belum_ada' => ['background:#EF4444;color:white;',  'fas fa-times-circle', 'Belum Ada'],
+                                        'akan_ada'  => ['background:#0EA5E9;color:white;',  'fas fa-clock',        'Akan Ada'],
+                                    ];
+                                    $k = $kondisiMap[$facility->kondisi] ?? ['background:#64748B;color:white;', 'fas fa-info-circle', $facility->kondisi];
+                                @endphp
+                                <div class="absolute top-3 right-3">
+                                    <span class="text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1"
+                                          style="{{ $k[0] }}font-family:'Plus Jakarta Sans',sans-serif;">
+                                        <i class="{{ $k[1] }} text-xs"></i> {{ $k[2] }}
+                                    </span>
+                                </div>
+                            @endif
+                        </div>
+
+                        {{-- Content --}}
+                        <div class="p-5">
+                            <div class="flex items-center gap-3 mb-3">
+                                @if($facility->icon)
+                                    <span class="flex items-center justify-center w-8 h-8 rounded-lg shrink-0" style="background:#E0F2FE;">
+                                        <i class="{{ $facility->icon }} text-sm" style="color:#0EA5E9;"></i>
+                                    </span>
+                                @endif
+                                <h3 class="font-bold" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:#0C4A6E;">{{ $facility->name }}</h3>
+                            </div>
+                            <p class="mb-4 text-sm line-clamp-2" style="font-family:'Inter',sans-serif;color:#64748B;line-height:1.75;">{{ Str::limit($facility->description, 100) }}</p>
+                            <div class="flex items-center gap-2 text-sm font-bold transition-all group-hover:gap-3" style="font-family:'Plus Jakarta Sans',sans-serif;color:#0EA5E9;">
+                                Lihat Detail <i class="text-xs fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </a>
+                @empty
+                    <div class="p-12 text-center col-span-full rounded-2xl" style="background:white;">
+                        <i class="mb-4 text-5xl fas fa-building" style="color:rgba(14,165,233,0.15);"></i>
+                        <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:#64748B;">Belum ada fasilitas yang ditambahkan</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+    </section>
+
+    {{-- CTA --}}
+    <section class="relative py-16 overflow-hidden" style="background:linear-gradient(135deg,#0369A1,#075985);">
+        <div class="absolute inset-0" style="background-image:radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);background-size:24px 24px;"></div>
+        <div class="relative z-10 px-6 mx-auto text-center max-w-7xl reveal">
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:white;" class="mb-3">Kunjungi Sekolah Kami</h2>
+            <p class="max-w-lg mx-auto mb-7" style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.65);font-size:15px;">Lihat langsung fasilitas dan lingkungan belajar yang nyaman di SD Negeri 2 Sekuro.</p>
+            <a href="mailto:info@sdnegeri2sekuro.sch.id"
+               class="inline-flex items-center gap-2 px-7 py-3.5 font-bold rounded-lg transition-all hover:-translate-y-1"
+               style="background:white;color:#0369A1;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,0.15);">
+                <i class="fas fa-envelope"></i> Hubungi Kami
+            </a>
+        </div>
+    </section>
 </div>

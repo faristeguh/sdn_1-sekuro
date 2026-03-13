@@ -1,38 +1,34 @@
-<div class="min-h-screen bg-white">
+<div style="background:#F0F9FF;min-height:100vh;">
 
-    {{-- Hero --}}
-    <div class="relative bg-linear-to-br from-red-700 via-red-600 to-orange-600 overflow-hidden">
-        <div class="absolute inset-0 opacity-10">
-            <div class="absolute top-0 right-0 w-96 h-96 bg-yellow-300 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
-            <div class="absolute bottom-0 left-0 w-72 h-72 bg-red-300 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2"></div>
-        </div>
-        <div class="relative max-w-6xl mx-auto px-6 py-14 md:py-20">
-            <div class="flex items-center gap-2 text-red-200 text-sm mb-4">
-                <a href="{{ route('home') }}" class="hover:text-white transition-colors">Beranda</a>
-                <i class="fas fa-chevron-right text-xs"></i>
-                <span class="text-white font-medium">Peraturan Sekolah</span>
+    {{-- PAGE HERO --}}
+    <div class="page-hero">
+        <div class="relative z-10 max-w-6xl px-6 mx-auto">
+            <div class="breadcrumb">
+                <a href="{{ route('home') }}">Beranda</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Peraturan Sekolah</span>
             </div>
-            <h1 class="text-3xl md:text-5xl font-bold text-white mb-3">Peraturan Sekolah</h1>
-            <p class="text-red-100 text-base md:text-lg max-w-xl">
-                Tata tertib dan peraturan yang berlaku di <span class="font-semibold text-yellow-300">SD Bangsri</span>
-                untuk menciptakan lingkungan belajar yang tertib, aman, dan kondusif.
-            </p>
+            <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:white;margin:0 0 8px;">Peraturan Sekolah</h1>
+            <p style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.7);font-size:15px;">Tata tertib untuk menciptakan lingkungan belajar yang tertib, aman, dan kondusif</p>
         </div>
     </div>
 
-    <div class="max-w-6xl mx-auto px-6 py-14 space-y-14">
+    <div class="max-w-6xl px-6 mx-auto space-y-12 py-14">
 
         {{-- Intro --}}
-        <div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center bg-red-50 border border-red-100 rounded-2xl p-6">
-            <div class="shrink-0 w-14 h-14 bg-red-600 rounded-xl flex items-center justify-center shadow">
-                <i class="fas fa-gavel text-white text-xl"></i>
+        <div class="flex flex-col items-start gap-5 p-6 card sm:flex-row sm:items-center reveal">
+            <div class="flex items-center justify-center w-14 h-14 rounded-xl shrink-0"
+                 style="background:linear-gradient(135deg,#0369A1,#0EA5E9);box-shadow:0 6px 16px rgba(14,165,233,0.3);">
+                <i class="text-xl text-white fas fa-gavel"></i>
             </div>
             <div>
-                <span class="text-xs font-bold tracking-widest uppercase text-red-500 block mb-1">Tata Tertib Sekolah</span>
-                <h2 class="text-xl font-bold text-gray-900 mb-1">Peraturan SD Bangsri</h2>
-                <p class="text-gray-600 text-sm leading-relaxed">
-                    Peraturan ini berlaku bagi seluruh warga sekolah. Kepatuhan terhadap tata tertib merupakan
-                    wujud tanggung jawab dan kedisiplinan sebagai bagian dari <span class="font-semibold text-red-700">Profil Pelajar Pancasila</span>.
+                <div class="mb-1 eyebrow">Tata Tertib Sekolah</div>
+                <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:800;color:#0C4A6E;" class="mb-1">
+                    Peraturan SD Negeri 2 Sekuro
+                </h2>
+                <p class="text-sm" style="font-family:'Inter',sans-serif;color:#64748B;line-height:1.75;">
+                    Peraturan ini berlaku bagi seluruh warga sekolah. Kepatuhan merupakan wujud tanggung jawab
+                    sebagai bagian dari <strong style="color:#0369A1;">Profil Pelajar Pancasila</strong>.
                 </p>
             </div>
         </div>
@@ -40,121 +36,91 @@
         {{-- Grid Peraturan --}}
         @php
             $sections = [
-                [
-                    'icon'    => 'fa-clock',
-                    'color'   => 'blue',
-                    'judul'   => 'Kehadiran & Waktu',
-                    'subtitle'=> 'Ketepatan waktu dan kehadiran',
-                    'items'   => [
-                        'Siswa wajib hadir di sekolah paling lambat pukul 07.00 WIB.',
-                        'Siswa yang terlambat lebih dari 15 menit wajib melapor ke guru piket.',
-                        'Ketidakhadiran harus disertai surat keterangan dari orang tua/wali atau dokter.',
-                        'Izin tidak masuk sekolah paling banyak 3 hari berturut-turut tanpa surat keterangan dokter.',
-                        'Siswa wajib mengikuti kegiatan belajar mengajar hingga jam pelajaran berakhir.',
-                    ],
-                ],
-                [
-                    'icon'    => 'fa-tshirt',
-                    'color'   => 'indigo',
-                    'judul'   => 'Pakaian & Penampilan',
-                    'subtitle'=> 'Seragam dan kerapian',
-                    'items'   => [
-                        'Senin–Selasa: seragam putih-merah lengkap dengan atribut sekolah.',
-                        'Rabu–Kamis: seragam batik identitas sekolah.',
-                        'Jumat: seragam pramuka atau pakaian olahraga sesuai jadwal.',
-                        'Pakaian harus bersih, rapi, dan dimasukkan ke dalam celana/rok.',
-                        'Siswa tidak diperkenankan memakai aksesori berlebihan atau perhiasan mewah.',
-                        'Rambut siswa putra harus pendek, rapi, dan tidak diwarnai.',
-                    ],
-                ],
-                [
-                    'icon'    => 'fa-users',
-                    'color'   => 'green',
-                    'judul'   => 'Perilaku & Etika',
-                    'subtitle'=> 'Sikap dan tata krama',
-                    'items'   => [
-                        'Siswa wajib bersikap sopan dan santun kepada guru, staf, dan sesama siswa.',
-                        'Dilarang menggunakan kata-kata kasar, menghina, atau melakukan bullying.',
-                        'Siswa wajib menjaga kebersihan kelas dan lingkungan sekolah.',
-                        'Dilarang membawa dan mengonsumsi makanan/minuman yang tidak sehat di lingkungan sekolah.',
-                        'Siswa wajib menjaga fasilitas dan inventaris sekolah dengan baik.',
-                        'Dilarang membawa benda berbahaya, senjata tajam, atau bahan terlarang.',
-                    ],
-                ],
-                [
-                    'icon'    => 'fa-mobile-alt',
-                    'color'   => 'amber',
-                    'judul'   => 'Penggunaan Perangkat',
-                    'subtitle'=> 'HP, gadget, dan elektronik',
-                    'items'   => [
-                        'Siswa dilarang membawa dan menggunakan HP/gadget selama jam pelajaran.',
-                        'Perangkat elektronik hanya diperbolehkan digunakan jika diminta oleh guru untuk keperluan pembelajaran.',
-                        'Sekolah tidak bertanggung jawab atas kehilangan atau kerusakan perangkat pribadi.',
-                        'Pelanggaran penggunaan HP akan dikenai sanksi berupa penyitaan sementara.',
-                    ],
-                ],
-                [
-                    'icon'    => 'fa-book-open',
-                    'color'   => 'purple',
-                    'judul'   => 'Akademik & Tugas',
-                    'subtitle'=> 'Kewajiban belajar',
-                    'items'   => [
-                        'Siswa wajib mengerjakan dan mengumpulkan tugas tepat waktu.',
-                        'Dilarang melakukan tindakan tidak jujur seperti menyontek atau plagiarisme.',
-                        'Siswa wajib membawa perlengkapan belajar sesuai jadwal pelajaran.',
-                        'Siswa wajib mengikuti ujian dan penilaian yang telah dijadwalkan.',
-                        'Siswa yang tidak mengikuti ujian tanpa alasan yang sah dinyatakan tidak lulus ujian tersebut.',
-                    ],
-                ],
-                [
-                    'icon'    => 'fa-exclamation-triangle',
-                    'color'   => 'red',
-                    'judul'   => 'Sanksi & Konsekuensi',
-                    'subtitle'=> 'Tindakan atas pelanggaran',
-                    'items'   => [
-                        'Pelanggaran ringan: teguran lisan dan pencatatan dalam buku pelanggaran.',
-                        'Pelanggaran sedang: pemanggilan orang tua/wali dan pemberian tugas tambahan.',
-                        'Pelanggaran berat: skorsing sementara dan pemberitahuan resmi kepada orang tua.',
-                        'Pelanggaran sangat berat (kekerasan fisik, narkoba): dikeluarkan dari sekolah.',
-                        'Setiap kerusakan fasilitas akibat kelalaian wajib diganti oleh siswa/orang tua.',
-                    ],
-                ],
-            ];
-
-            $colorMap = [
-                'blue'   => ['bg' => 'bg-blue-600',   'border' => 'border-blue-100',   'badge' => 'bg-blue-50 text-blue-700',   'dot' => 'bg-blue-500'],
-                'indigo' => ['bg' => 'bg-indigo-600', 'border' => 'border-indigo-100', 'badge' => 'bg-indigo-50 text-indigo-700', 'dot' => 'bg-indigo-500'],
-                'green'  => ['bg' => 'bg-green-600',  'border' => 'border-green-100',  'badge' => 'bg-green-50 text-green-700',  'dot' => 'bg-green-500'],
-                'amber'  => ['bg' => 'bg-amber-500',  'border' => 'border-amber-100',  'badge' => 'bg-amber-50 text-amber-700',  'dot' => 'bg-amber-500'],
-                'purple' => ['bg' => 'bg-purple-600', 'border' => 'border-purple-100', 'badge' => 'bg-purple-50 text-purple-700', 'dot' => 'bg-purple-500'],
-                'red'    => ['bg' => 'bg-red-600',    'border' => 'border-red-100',    'badge' => 'bg-red-50 text-red-700',    'dot' => 'bg-red-500'],
+                ['icon' => 'fa-clock',
+                 'label' => 'Kehadiran & Waktu',
+                 'subtitle' => 'Ketepatan waktu dan kehadiran',
+                 'items' => [
+                     'Siswa wajib hadir paling lambat pukul 07.00 WIB.',
+                     'Terlambat lebih dari 15 menit wajib melapor ke guru piket.',
+                     'Ketidakhadiran harus disertai surat keterangan orang tua atau dokter.',
+                     'Siswa wajib mengikuti KBM hingga jam pelajaran berakhir.',
+                 ]],
+                ['icon' => 'fa-tshirt',
+                 'label' => 'Pakaian & Penampilan',
+                 'subtitle' => 'Seragam dan kerapian',
+                 'items' => [
+                     'Senin–Selasa: seragam putih-merah lengkap.',
+                     'Rabu–Kamis: batik identitas sekolah.',
+                     'Jumat: seragam pramuka atau pakaian olahraga.',
+                     'Pakaian harus bersih, rapi, dan dimasukkan.',
+                     'Rambut putra pendek, rapi, tidak diwarnai.',
+                 ]],
+                ['icon' => 'fa-users',
+                 'label' => 'Perilaku & Etika',
+                 'subtitle' => 'Sikap dan tata krama',
+                 'items' => [
+                     'Bersikap sopan kepada guru, staf, dan sesama siswa.',
+                     'Dilarang berkata kasar, menghina, atau melakukan bullying.',
+                     'Wajib menjaga kebersihan kelas dan lingkungan sekolah.',
+                     'Dilarang membawa benda berbahaya ke lingkungan sekolah.',
+                 ]],
+                ['icon' => 'fa-mobile-alt',
+                 'label' => 'Penggunaan Perangkat',
+                 'subtitle' => 'HP dan gadget',
+                 'items' => [
+                     'Dilarang menggunakan HP selama jam pelajaran berlangsung.',
+                     'Hanya diizinkan jika diminta guru untuk keperluan pembelajaran.',
+                     'Sekolah tidak bertanggung jawab atas kehilangan perangkat.',
+                 ]],
+                ['icon' => 'fa-book-open',
+                 'label' => 'Akademik & Tugas',
+                 'subtitle' => 'Kewajiban belajar',
+                 'items' => [
+                     'Wajib mengerjakan dan mengumpulkan tugas tepat waktu.',
+                     'Dilarang menyontek atau melakukan plagiarisme dalam bentuk apapun.',
+                     'Wajib membawa perlengkapan belajar sesuai jadwal.',
+                     'Wajib mengikuti seluruh ujian yang telah dijadwalkan.',
+                 ]],
+                ['icon' => 'fa-exclamation-triangle',
+                 'label' => 'Sanksi & Konsekuensi',
+                 'subtitle' => 'Tindakan atas pelanggaran',
+                 'items' => [
+                     'Ringan: teguran lisan dan pencatatan di buku pelanggaran.',
+                     'Sedang: pemanggilan orang tua dan pemberian tugas tambahan.',
+                     'Berat: skorsing dan pemberitahuan resmi kepada orang tua.',
+                     'Kerusakan fasilitas akibat kelalaian wajib diganti.',
+                 ]],
             ];
         @endphp
 
         <div>
-            <div class="text-center mb-10">
-                <span class="text-xs font-bold tracking-widest uppercase text-red-500 mb-2 block">Tata Tertib</span>
-                <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Ketentuan yang Berlaku</h2>
-                <div class="w-12 h-1 bg-yellow-400 mx-auto mt-3 rounded-full"></div>
+            <div class="mb-10 text-center reveal">
+                <div class="justify-center eyebrow">Tata Tertib</div>
+                <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:#0C4A6E;">Ketentuan yang Berlaku</h2>
+                <span class="title-underline"></span>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-5">
-                @foreach($sections as $section)
-                    @php $c = $colorMap[$section['color']]; @endphp
-                    <div class="bg-white rounded-2xl border {{ $c['border'] }} shadow-sm overflow-hidden">
-                        <div class="{{ $c['bg'] }} px-6 py-4 flex items-center gap-3">
-                            <i class="fas {{ $section['icon'] }} text-white text-sm"></i>
+            <div class="grid gap-5 md:grid-cols-2">
+                @foreach($sections as $i => $section)
+                    <div class="overflow-hidden rounded-2xl reveal delay-{{ ($i % 2 + 1) * 100 }}"
+                         style="background:white;border:1px solid rgba(14,165,233,0.08);">
+                        <div class="flex items-center gap-3 px-5 py-4"
+                             style="background:linear-gradient(135deg,#0369A1,#0EA5E9);">
+                            <div class="flex items-center justify-center w-8 h-8 rounded-lg shrink-0"
+                                 style="background:rgba(255,255,255,0.15);">
+                                <i class="fas {{ $section['icon'] }} text-sm text-white"></i>
+                            </div>
                             <div>
-                                <h3 class="text-white font-bold text-sm">{{ $section['judul'] }}</h3>
-                                <p class="text-white/70 text-xs">{{ $section['subtitle'] }}</p>
+                                <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:white;">{{ $section['label'] }}</h3>
+                                <p style="font-family:'Inter',sans-serif;font-size:11.5px;color:rgba(255,255,255,0.6);">{{ $section['subtitle'] }}</p>
                             </div>
                         </div>
-                        <div class="px-6 py-5">
-                            <ul class="space-y-3">
+                        <div class="px-5 py-4">
+                            <ul class="space-y-2.5">
                                 @foreach($section['items'] as $item)
                                     <li class="flex items-start gap-3">
-                                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full {{ $c['dot'] }} shrink-0"></span>
-                                        <span class="text-gray-700 text-sm leading-relaxed">{{ $item }}</span>
+                                        <span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background:#0EA5E9;"></span>
+                                        <span class="text-sm" style="font-family:'Inter',sans-serif;color:#475569;line-height:1.75;">{{ $item }}</span>
                                     </li>
                                 @endforeach
                             </ul>
@@ -164,18 +130,22 @@
             </div>
         </div>
 
-        {{-- Banner Penutup --}}
-        <div class="bg-linear-to-br from-red-600 to-orange-600 rounded-2xl p-7 flex flex-col sm:flex-row gap-5 items-start">
-            <div class="shrink-0 w-11 h-11 bg-white/20 rounded-xl flex items-center justify-center">
-                <i class="fas fa-heart text-white text-lg"></i>
+        {{-- Penutup --}}
+        <div class="flex flex-col items-start gap-5 rounded-2xl p-7 sm:flex-row reveal"
+             style="background:linear-gradient(135deg,#0369A1,#0EA5E9);position:relative;overflow:hidden;">
+            <div class="absolute inset-0"
+                 style="background-image:radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);background-size:24px 24px;"></div>
+            <div class="relative z-10 flex items-center justify-center w-12 h-12 rounded-xl shrink-0"
+                 style="background:rgba(255,255,255,0.15);">
+                <i class="text-lg text-white fas fa-heart"></i>
             </div>
-            <div>
-                <h3 class="text-white font-bold text-base mb-1.5">Disiplin adalah Kunci Kesuksesan</h3>
-                <p class="text-red-100 text-sm leading-relaxed">
+            <div class="relative z-10">
+                <h3 class="text-base font-bold mb-1.5 text-white" style="font-family:'Plus Jakarta Sans',sans-serif;">
+                    Disiplin adalah Kunci Kesuksesan
+                </h3>
+                <p class="text-sm" style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.75);line-height:1.8;">
                     Peraturan sekolah bukan sekadar kewajiban, melainkan sarana membentuk karakter siswa yang
-                    <span class="font-semibold text-yellow-300">bertanggung jawab, disiplin, dan berintegritas</span>.
-                    Dengan mematuhi tata tertib, kita bersama menciptakan lingkungan belajar yang nyaman dan kondusif
-                    bagi seluruh warga sekolah.
+                    <span style="color:#BAE6FD;font-weight:600;">bertanggung jawab, disiplin, dan berintegritas</span>.
                 </p>
             </div>
         </div>

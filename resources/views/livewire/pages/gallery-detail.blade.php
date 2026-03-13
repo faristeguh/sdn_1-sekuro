@@ -1,81 +1,84 @@
-<div class="min-h-screen bg-white">
-    <!-- Header -->
-    <div class="bg-blue-600 text-white py-12 px-4">
-        <div class="max-w-5xl mx-auto">
-            <a href="{{ route('gallery') }}" class="text-blue-100 hover:text-white mb-4 inline-block">← Kembali ke Galeri</a>
-            <h1 class="text-4xl font-bold">{{ $gallery->title }}</h1>
-            <p class="text-blue-100 mt-2">Kategori: <span class="font-semibold">{{ ucfirst($gallery->category) }}</span></p>
+<div style="background:#F0F9FF;min-height:100vh;">
+
+    {{-- PAGE HERO --}}
+    <div class="page-hero">
+        <div class="relative z-10 px-6 mx-auto max-w-7xl">
+            <div class="breadcrumb">
+                <a href="{{ route('home') }}">Beranda</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="/gallery">Galeri</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>{{ $gallery->title }}</span>
+            </div>
+            <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:white;margin:0 0 8px;">{{ $gallery->title }}</h1>
+            <p style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.7);font-size:15px;">Kategori: {{ ucfirst($gallery->category) }}</p>
         </div>
     </div>
 
-    <!-- Content -->
-    <div class="max-w-5xl mx-auto py-16 px-4">
-        <!-- Main Image -->
-        <div class="h-96 rounded-lg mb-12 overflow-hidden flex items-center justify-center bg-gradient-to-br from-blue-100 to-blue-50">
-            @if($gallery->image)
-                <img src="{{ asset('storage/' . $gallery->image) }}" 
-                     alt="{{ $gallery->title }}" 
-                     class="w-full h-full object-cover">
-            @else
-                <svg class="w-32 h-32 text-blue-300 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                </svg>
-            @endif
-        </div>
+    <section class="py-14">
+        <div class="px-6 mx-auto max-w-7xl">
 
-        <!-- Gallery Info -->
-        <div class="bg-blue-50 rounded-lg p-6 mb-12">
-            <h3 class="font-bold text-lg text-gray-900 mb-4">Informasi Galeri</h3>
-            <div class="grid md:grid-cols-2 gap-6">
-                <div>
-                    <p class="text-gray-600 text-sm mb-1">Judul</p>
-                    <p class="font-semibold text-gray-900">{{ $gallery->title }}</p>
-                </div>
-                <div>
-                    <p class="text-gray-600 text-sm mb-1">Kategori</p>
-                    <p class="font-semibold text-blue-700">{{ ucfirst($gallery->category) }}</p>
-                </div>
+            {{-- Menampilkan Daftar Kategori (Sesuai Opsi 2) --}}
+            <div class="flex flex-wrap gap-3 mb-12 reveal">
+                <span class="px-5 py-2 text-sm font-bold transition-all rounded-full"
+                      style="font-family:'Plus Jakarta Sans',sans-serif;background:white;color:#475569;border:1.5px solid rgba(14,165,233,0.15);">
+                    Kategori Tersedia:
+                </span>
+                @foreach ($categories as $cat)
+                    <span class="px-5 py-2 text-sm font-bold transition-all rounded-full"
+                          style="font-family:'Plus Jakarta Sans',sans-serif;{{ $gallery->category === $cat ? 'background:#0EA5E9;color:white;box-shadow:0 4px 12px rgba(14,165,233,0.3);' : 'background:white;color:#475569;border:1.5px solid rgba(14,165,233,0.15);' }}">
+                        {{ ucfirst($cat) }}
+                    </span>
+                @endforeach
             </div>
-            @if($gallery->description)
-                <div class="mt-4 pt-4 border-t border-blue-200">
-                    <p class="text-gray-600 text-sm mb-2">Deskripsi</p>
-                    <p class="text-gray-900">{{ $gallery->description }}</p>
-                </div>
-            @endif
-        </div>
 
-        <!-- Related Gallery -->
-        @if($relatedGalleries->count() > 0)
-            <div class="mt-16 pt-8 border-t border-gray-200">
-                <h3 class="font-bold text-2xl text-gray-900 mb-8">Galeri Lainnya - {{ ucfirst($gallery->category) }}</h3>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    @foreach($relatedGalleries as $related)
-                        <a href="{{ route('gallery.detail', $related->slug) }}" class="group">
-                            <div class="overflow-hidden rounded-lg bg-gradient-to-br from-blue-100 to-blue-50 h-48 flex items-center justify-center group-hover:from-blue-150 group-hover:to-blue-100 transition relative">
-                                @if($related->image)
-                                    <img src="{{ asset('storage/' . $related->image) }}" alt="{{ $related->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                @else
-                                    <svg class="w-16 h-16 text-blue-300 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                                    </svg>
-                                @endif
-                                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
-                                    <span class="text-white opacity-0 group-hover:opacity-100 transition-opacity text-sm font-semibold text-center px-4">{{ $related->title }}</span>
+            <h3 class="mb-6 text-xl font-bold" style="color:#0C4A6E;font-family:'Plus Jakarta Sans',sans-serif;">Galeri Lainnya di Kategori Ini</h3>
+
+            {{-- Grid Galeri Terkait (Menggunakan $relatedGalleries, bukan $galleries) --}}
+            <div class="grid gap-5 mb-12 md:grid-cols-2 lg:grid-cols-3">
+                @forelse($relatedGalleries as $item)
+                    <a href="{{ route('gallery.detail', $item->slug) }}" class="block gallery-item group reveal delay-{{ ($loop->index % 3 + 1) * 100 }}">
+                        <div class="relative overflow-hidden rounded-xl" style="height:230px;">
+                            @if ($item->image)
+                                <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}"
+                                     class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                            @else
+                                <div class="flex flex-col items-center justify-center w-full h-full gap-2" style="background:linear-gradient(135deg,#E0F2FE,#F0F9FF);">
+                                    <i class="text-4xl fas fa-images" style="color:rgba(14,165,233,0.3);"></i>
                                 </div>
+                            @endif
+                            <div class="absolute inset-0 flex items-end p-4 transition-opacity duration-300 opacity-0 group-hover:opacity-100"
+                                 style="background:linear-gradient(to top, rgba(3,105,161,0.85), transparent);">
+                                <span class="text-sm font-bold text-white line-clamp-2" style="font-family:'Plus Jakarta Sans',sans-serif;">{{ $item->title }}</span>
                             </div>
-                            <h4 class="font-bold text-gray-900 mt-3 group-hover:text-blue-700 transition line-clamp-2">{{ $related->title }}</h4>
-                            <p class="text-blue-700 font-medium text-sm mt-1">{{ ucfirst($related->category) }}</p>
-                        </a>
-                    @endforeach
-                </div>
+                        </div>
+                        <div class="px-1 mt-3">
+                            <h3 class="mb-2 font-bold transition-colors line-clamp-1 group-hover:text-sky-600" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:#0C4A6E;">{{ $item->title }}</h3>
+                            <span class="px-3 py-1 text-xs font-bold rounded-full" style="background:#E0F2FE;color:#0369A1;font-family:'Plus Jakarta Sans',sans-serif;">{{ ucfirst($item->category) }}</span>
+                        </div>
+                    </a>
+                @empty
+                    <div class="p-12 text-center col-span-full rounded-2xl" style="background:white;">
+                        <i class="mb-4 text-5xl fas fa-images" style="color:rgba(14,165,233,0.15);"></i>
+                        <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:#64748B;">Tidak ada galeri terkait lainnya</p>
+                    </div>
+                @endforelse
             </div>
-        @endif
 
-        <!-- Back Link -->
-        <div class="mt-12 pt-8 border-t border-gray-200">
-            <a href="{{ route('gallery') }}" class="text-blue-600 hover:text-blue-800 font-semibold">
-                ← Kembali ke Galeri
+        </div>
+    </section>
+
+    {{-- CTA --}}
+    <section class="relative py-16 overflow-hidden" style="background:linear-gradient(135deg,#0369A1,#075985);">
+        <div class="absolute inset-0" style="background-image:radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);background-size:24px 24px;"></div>
+        <div class="relative z-10 px-6 mx-auto text-center max-w-7xl reveal">
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:white;" class="mb-3">Bergabunglah Bersama Kami</h2>
+            <p class="max-w-lg mx-auto mb-7" style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.65);font-size:15px;">Jadilah bagian dari keluarga besar SD Negeri 2 Sekuro dan rasakan pengalaman belajar yang menyenangkan.</p>
+            <a href="{{ route('ppdb') }}"
+               class="inline-flex items-center gap-2 px-7 py-3.5 font-bold rounded-lg transition-all hover:-translate-y-1"
+               style="background:white;color:#0369A1;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,0.15);">
+                <i class="fas fa-graduation-cap"></i> Daftar PPDB 2026/2027
             </a>
         </div>
-    </div>
+    </section>
 </div>

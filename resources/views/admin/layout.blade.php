@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="{{ asset('storage/MI-Terpadu-Ibnu-Sina-Kembang-Jepara-Logo.png') }}" type="image/x-icon" alt="Logo">
+    <link rel="shortcut icon" href="{{ asset('storage/PPLG.png') }}" type="image/x-icon" alt="Logo">
     <title>@yield('title', 'Admin Panel - MI Terpadu Ibnu Sina')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
@@ -16,7 +16,7 @@
         <!-- Sidebar -->
         <div class="w-64 text-white bg-gray-900">
             <div class="p-6 border-b border-gray-800">
-                <h1 class="text-xl font-bold">MI Terpadu Ibnu Sina Admin</h1>
+                <h1 class="text-xl font-bold">SD Negeri 1 Sekuro</h1>
                 <p class="text-xs text-gray-400">Management System</p>
             </div>
 

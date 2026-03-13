@@ -1,338 +1,312 @@
-<div>
-    <section class="relative pt-12 pb-20 overflow-hidden bg-linear-to-br from-blue-50/50 via-white to-yellow-50/20">
-        <div class="absolute inset-0 opacity-5">
-            <div class="absolute bg-blue-600 rounded-full top-20 left-20 w-72 h-72 blur-3xl"></div>
-            <div class="absolute bg-yellow-300 rounded-full bottom-20 right-20 w-96 h-96 blur-3xl"></div>
+<div style="background:#F0F9FF;min-height:100vh;">
+
+    {{-- ============================================================
+         HERO SECTION
+    ============================================================ --}}
+    <section class="relative overflow-hidden" style="background:linear-gradient(135deg,#0369A1 0%,#0EA5E9 100%);min-height:90vh;display:flex;align-items:center;">
+
+        {{-- Background decorations --}}
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute" style="top:-100px;right:-100px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,0.05);"></div>
+            <div class="absolute" style="bottom:-80px;left:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.04);"></div>
+            <div class="absolute inset-0" style="background-image:radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);background-size:32px 32px;"></div>
+            <div class="absolute top-0 bottom-0 left-0 w-1" style="background:linear-gradient(to bottom,rgba(255,255,255,0.4),rgba(255,255,255,0));"></div>
         </div>
 
-        <div class="container relative z-10 px-6 mx-auto">
-            <div class="grid items-center gap-12 lg:grid-cols-2">
-                <div class="space-y-6 animate-fade-in">
-                    <div class="inline-block px-4 py-2 rounded-full bg-blue-700/10">
-                        <span class="text-sm font-semibold text-blue-700">🏆 Akreditasi A</span>
+        <div class="relative z-10 w-full px-6 py-20 mx-auto max-w-7xl">
+            <div class="grid items-center gap-16 lg:grid-cols-2">
+
+                {{-- LEFT: Text --}}
+                <div class="space-y-8 animate-fade-up">
+                    {{-- Badge --}}
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);">
+                        <i class="text-xs fas fa-award" style="color:#BAE6FD;"></i>
+                        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;color:white;letter-spacing:0.1em;text-transform:uppercase;">Akreditasi A · NPSN 20318313</span>
                     </div>
-                    <h1 class="text-5xl font-bold leading-tight text-gray-900 font-display lg:text-6xl">
-                        Membentuk Generasi
-                        <span class="text-transparent bg-clip-text bg-linear-to-r from-blue-700 to-blue-500">Unggul &
-                            Berkarakter</span>
-                    </h1>
-                    <p class="text-lg leading-relaxed text-gray-600">
-                        {{ config('app.name') }} berkomitmen memberikan pendidikan berkualitas dengan fasilitas modern
-                        dan tenaga pendidik profesional untuk mengembangkan potensi anak Indonesia.
-                    </p>
-                    <div class="flex flex-wrap gap-4 pt-4">
+
+                    <div>
+                        <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:800;color:white;line-height:1.15;letter-spacing:-0.02em;">
+                            Sekolah Dasar Negeri<br>
+                            <span style="color:#BAE6FD;">1 Sekuro</span>
+                        </h1>
+                        <p class="mt-5" style="font-family:'Inter',sans-serif;font-size:16px;color:rgba(255,255,255,0.75);line-height:1.8;max-width:500px;">
+                            Mencetak generasi penerus bangsa yang cerdas, berkarakter, dan berdaya saing. Di bawah naungan Kementerian Pendidikan dan Kebudayaan Republik Indonesia.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-1">
                         <a href="{{ route('ppdb') }}" class="btn-primary">
-                            Daftar Sekarang
-                            <span class="ml-2">→</span>
+                            <i class="mr-2 fas fa-graduation-cap"></i> Daftar PPDB
                         </a>
-                        <a href="{{ route('about') }}" class="btn-secondary">
-                            Pelajari Lebih Lanjut
-                            <span class="ml-2">→</span>
+                        <a href="{{ route('about') }}"
+                           class="inline-flex items-center gap-2 px-6 py-3 font-semibold transition-all border rounded-lg"
+                           style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;color:white;border-color:rgba(255,255,255,0.3);">
+                            Tentang Kami <i class="text-xs fas fa-arrow-right"></i>
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-gray-200">
+                    {{-- Stats --}}
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t" style="border-color:rgba(255,255,255,0.12);">
                         <div class="text-center">
-                            <div class="text-3xl font-bold text-blue-700">450+</div>
-                            <div class="mt-1 text-sm text-gray-600">Siswa Aktif</div>
+                            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.8rem;font-weight:800;color:white;line-height:1;">127+</div>
+                            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:600;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Siswa Aktif</div>
+                        </div>
+                        <div class="text-center" style="border-left:1px solid rgba(255,255,255,0.1);border-right:1px solid rgba(255,255,255,0.1);">
+                            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.8rem;font-weight:800;color:white;line-height:1;">12+</div>
+                            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:600;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Guru Profesional</div>
                         </div>
                         <div class="text-center">
-                            <div class="text-3xl font-bold text-blue-700">35+</div>
-                            <div class="mt-1 text-sm text-gray-600">Guru Profesional</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-blue-700">25+</div>
-                            <div class="mt-1 text-sm text-gray-600">Tahun Berpengalaman</div>
+                            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.8rem;font-weight:800;color:white;line-height:1;">1985+</div>
+                            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:600;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Tahun Berdiri</div>
                         </div>
                     </div>
                 </div>
 
-                <div class="relative flex items-center justify-center p-4">
-                    <div
-                        class="absolute w-full h-full -translate-x-1/2 -translate-y-1/2 rounded-full top-1/2 left-1/2 bg-linear-to-tr from-blue-500/10 to-yellow-500/10 blur-3xl">
-                    </div>
-
-                    <div class="relative w-full max-w-lg">
-                        <div
-                            class="relative overflow-hidden rounded-4xl shadow-2xl group transition-transform duration-500 hover:scale-[1.02]">
+                {{-- RIGHT: Image --}}
+                <div class="relative flex items-center justify-center">
+                    <div class="relative w-full max-w-sm mx-auto">
+                        <div class="absolute inset-0 rounded-2xl" style="background:rgba(255,255,255,0.08);transform:rotate(3deg);"></div>
+                        <div class="relative overflow-hidden border-2 rounded-2xl" style="border-color:rgba(255,255,255,0.2);box-shadow:0 24px 64px rgba(0,0,0,0.3);">
                             @if ($heroImage && $heroImage->image)
-                                <img src="{{ asset('storage/' . $heroImage->image) }}" alt="{{ config('app.name') }}"
-                                    class="object-cover w-full h-auto aspect-4/5 md:aspect-square"
-                                    onerror="this.style.display='none'; document.getElementById('fallback-hero').classList.remove('hidden')">
+                                <img src="{{ asset('storage/' . $heroImage->image) }}" alt="SD Negeri 1 Sekuro"
+                                     class="object-cover w-full h-auto" style="aspect-ratio:4/5;">
                             @else
-                                <img src="{{ asset('hero_image.png') }}"
-                                    class="object-cover w-full h-auto aspect-4/5 md:aspect-square">
+                                <div class="flex flex-col items-center justify-center w-full gap-4" style="aspect-ratio:4/5;background:rgba(255,255,255,0.1);">
+                                    <i class="text-white fas fa-school opacity-30" style="font-size:5rem;"></i>
+                                    <span style="font-family:'Plus Jakarta Sans',sans-serif;color:rgba(255,255,255,0.4);font-weight:600;">SD Negeri 1 Sekuro</span>
+                                </div>
                             @endif
-
-                            <div class="absolute inset-0 bg-linear-to-t from-blue-900/20 to-transparent"></div>
+                            <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(3,105,161,0.5) 0%, transparent 50%);"></div>
                         </div>
 
-                        <div
-                            class="absolute flex items-center p-4 space-x-4 border shadow-2xl -bottom-4 -right-4 md:-right-8 bg-white/90 backdrop-blur-sm rounded-2xl border-slate-100 animate-bounce-slow">
-                            <div
-                                class="flex items-center justify-center w-12 h-12 bg-green-500 rounded-full shadow-lg shrink-0 shadow-green-200">
-                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
-                                        d="M5 13l4 4L19 7"></path>
-                                </svg>
-                            </div>
-                            <div>
-                                <p class="text-[10px] uppercase tracking-wider text-gray-500 font-bold">Status Resmi</p>
-                                <p class="text-lg font-bold leading-tight text-gray-900">Terakreditasi B</p>
+                        {{-- Floating badge --}}
+                        <div class="absolute px-4 py-3 bg-white shadow-xl rounded-xl -bottom-5 -right-5 animate-float" style="border:1px solid rgba(14,165,233,0.1);">
+                            <div class="flex items-center gap-3">
+                                <div class="flex items-center justify-center rounded-lg w-9 h-9 shrink-0" style="background:#22C55E;">
+                                    <i class="text-xs text-white fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:9px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;">Status</p>
+                                    <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:800;color:#0369A1;">Akreditasi A</p>
+                                </div>
                             </div>
                         </div>
 
-                        <div
-                            class="absolute -top-4 -left-4 bg-yellow-400 text-blue-900 font-bold py-2 px-4 rounded-lg shadow-lg rotate-[-5deg]">
-                            Unggul & Berkarakter
+                        {{-- Top badge --}}
+                        <div class="absolute px-3 py-1.5 rounded-lg shadow-lg -top-4 -left-4" style="background:white;transform:rotate(-3deg);">
+                            <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;color:#0369A1;">Sejak 1 Agustus 1965</span>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    {{-- ===== SAMBUTAN: hanya render jika konten tersedia ===== --}}
+    {{-- ============================================================
+         SAMBUTAN KEPALA SEKOLAH
+    ============================================================ --}}
     @if ($principalGreeting?->title)
-    <section id="sambutan" class="relative py-24 overflow-hidden bg-slate-50">
-        <div
-            class="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-blue-100 rounded-full opacity-50 w-96 h-96 blur-3xl">
-        </div>
+    <section class="py-20" style="background:white;">
+        <div class="px-6 mx-auto max-w-7xl">
+            <div class="grid items-center gap-14 lg:grid-cols-12">
 
-        <div class="container relative z-10 px-6 mx-auto">
-            <div class="max-w-6xl mx-auto">
-                <div class="grid items-center gap-16 lg:grid-cols-12">
-
-                    <div class="flex justify-center order-1 lg:col-span-5">
-                        <div class="relative group">
-                            <div
-                                class="absolute transition-transform duration-500 border-2 border-blue-200 border-dashed -inset-4 rounded-4xl rotate-3 group-hover:rotate-0">
-                            </div>
-
-                            <div
-                                class="relative w-72 h-96 md:w-80 md:h-112.5 bg-slate-200 rounded-4xl overflow-hidden shadow-2xl border-8 border-white">
-                                @if ($principalGreeting?->image)
-                                    <img src="{{ asset('storage/' . $principalGreeting->image) }}"
-                                        alt="{{ $principalGreeting->principal_name ?? 'Kepala Sekolah' }}"
-                                        class="object-cover w-full h-full">
-                                @else
-                                    <div
-                                        class="flex flex-col items-center justify-center w-full h-full bg-linear-to-br from-slate-100 to-slate-200">
-                                        <i class="fas fa-user-tie text-7xl text-slate-300"></i>
-                                        <p class="mt-4 text-xs tracking-widest uppercase text-slate-400">Photo
-                                            Placeholder</p>
-                                    </div>
-                                @endif
-
-                                <div
-                                    class="absolute inset-x-0 bottom-0 p-6 pt-12 bg-linear-to-t from-blue-900/90 to-transparent">
-                                    <p class="mb-0 text-xl font-bold text-white">
-                                        {{ $principalGreeting?->principal_name ?? 'Kepala Sekolah' }}</p>
-                                    <p class="text-sm italic text-blue-200">Kepala Sekolah {{ config('app.name') }}</p>
+                {{-- Photo --}}
+                <div class="flex justify-center lg:col-span-4 reveal-left">
+                    <div class="relative">
+                        <div class="absolute -inset-3 rounded-2xl" style="background:linear-gradient(135deg,#0EA5E9,#BAE6FD);opacity:0.15;transform:rotate(2deg);"></div>
+                        <div class="relative overflow-hidden border-4 border-white shadow-2xl w-60 h-72 md:w-68 md:h-80 rounded-2xl">
+                            @if ($principalGreeting?->image)
+                                <img src="{{ asset('storage/' . $principalGreeting->image) }}"
+                                     alt="{{ $principalGreeting->principal_name ?? 'Kepala Sekolah' }}"
+                                     class="object-cover w-full h-full">
+                            @else
+                                <div class="flex items-center justify-center w-full h-full" style="background:#E0F2FE;">
+                                    <i class="text-6xl fas fa-user-tie" style="color:#BAE6FD;"></i>
                                 </div>
+                            @endif
+                            <div class="absolute inset-x-0 bottom-0 p-4 pt-8" style="background:linear-gradient(to top, rgba(3,105,161,0.9), transparent);">
+                                <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:white;margin:0;">{{ $principalGreeting?->principal_name ?? 'Kepala Sekolah' }}</p>
+                                <p style="font-family:'Inter',sans-serif;font-size:11px;color:rgba(255,255,255,0.7);">Kepala SD Negeri 1 Sekuro</p>
                             </div>
                         </div>
                     </div>
-
-                    <div class="order-2 space-y-6 lg:col-span-7">
-                        <div>
-                            <span
-                                class="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-[0.2em] rounded-full mb-4">
-                                Sambutan Kepala Sekolah
-                            </span>
-                            <h2 class="text-3xl font-extrabold leading-tight md:text-5xl text-slate-900">
-                                {{ $principalGreeting?->title }}
-                            </h2>
-                        </div>
-
-                        <div class="relative">
-                            <i class="absolute text-5xl fas fa-quote-left text-blue-500/10 -top-4 -left-6"></i>
-
-                            <div class="relative z-10 text-lg italic leading-relaxed text-slate-600">
-                                "{!! Str::limit(strip_tags($principalGreeting?->content ?? ''), 450) !!}"
-                            </div>
-                        </div>
-
-                        <div class="pt-4">
-                            <a href="{{ route('about') }}"
-                                class="inline-flex items-center group px-8 py-4 bg-blue-600 text-white font-bold rounded-xl transition-all duration-300 shadow-[0_10px_20px_rgba(37,99,235,0.3)] hover:bg-blue-700 hover:-translate-y-1">
-                                Pelajari Lebih Lanjut
-                                <svg class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1"
-                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-
                 </div>
+
+                {{-- Content --}}
+                <div class="space-y-5 lg:col-span-8 reveal-right">
+                    <div class="eyebrow">Sambutan Kepala Sekolah</div>
+                    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:#0C4A6E;line-height:1.3;">
+                        {{ $principalGreeting?->title }}
+                    </h2>
+                    <div class="relative pl-5" style="border-left:3px solid #0EA5E9;">
+                        <p style="font-family:'Inter',sans-serif;font-size:15px;color:#475569;line-height:1.9;">
+                            {!! Str::limit(strip_tags($principalGreeting?->content ?? ''), 400) !!}
+                        </p>
+                    </div>
+                    <a href="{{ route('about') }}"
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-bold text-sm transition-all hover:-translate-y-0.5"
+                       style="background:#0EA5E9;color:white;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 4px 14px rgba(14,165,233,0.3);">
+                        Selengkapnya <i class="text-xs fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
             </div>
         </div>
     </section>
     @endif
 
-    <section id="guru" class="py-20 bg-white">
-        <div class="container px-6 mx-auto">
-            <div class="max-w-3xl mx-auto mb-16 text-center">
-                <span class="text-sm font-semibold tracking-wider text-blue-700 uppercase">Tim Kami</span>
-                <h2 class="mt-4 mb-6 text-4xl font-bold text-gray-900 font-display">Tenaga Pendidik & Pengajar</h2>
-                <p class="leading-relaxed text-gray-600">Guru berpengalaman dan berdedikasi tinggi siap membimbing
-                    potensi siswa.</p>
+    {{-- ============================================================
+         TENAGA PENDIDIK
+    ============================================================ --}}
+    <section class="py-20" style="background:#F0F9FF;">
+        <div class="px-6 mx-auto max-w-7xl">
+            <div class="text-center mb-14 reveal">
+                <div class="justify-center eyebrow">Tim Pengajar</div>
+                <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:#0C4A6E;">Tenaga Pendidik Profesional</h2>
+                <span class="title-underline"></span>
+                <p class="max-w-lg mx-auto mt-4" style="font-family:'Inter',sans-serif;color:#64748B;font-size:15px;">Guru berdedikasi tinggi yang siap membimbing setiap siswa meraih potensi terbaiknya.</p>
             </div>
 
-            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 @forelse($teachers as $teacher)
-                    <div class="text-center teacher-card">
-                        <div
-                            class="flex items-center justify-center w-32 h-32 mx-auto mb-4 overflow-hidden text-5xl transition-transform duration-300 rounded-full bg-linear-to-br from-blue-600 to-blue-400 hover:scale-105">
-                            @if ($teacher->image)
-                                <img src="{{ asset('storage/' . $teacher->image) }}" alt="{{ $teacher->name }}"
-                                    class="object-cover w-full h-full">
+                    <div class="teacher-card group reveal delay-{{ ($loop->index % 3 + 1) * 100 }}">
+                        <div class="w-24 h-24 mx-auto mb-5 overflow-hidden transition-all duration-300 shadow-md rounded-2xl ring-4 ring-white group-hover:scale-105 group-hover:ring-sky-200">
+                            @if($teacher->image)
+                                <img src="{{ asset('storage/' . $teacher->image) }}" alt="{{ $teacher->name }}" class="object-cover w-full h-full">
                             @else
-                                <i class="text-5xl text-white fas fa-chalkboard-user"></i>
+                                <div class="flex items-center justify-center w-full h-full" style="background:linear-gradient(135deg,#0369A1,#0EA5E9);">
+                                    <i class="text-3xl text-white fas fa-chalkboard-user opacity-80"></i>
+                                </div>
                             @endif
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900 font-display">{{ $teacher->name ?? 'Guru' }}</h3>
-                        <p class="mb-2 font-semibold text-blue-700">{{ $teacher->subject ?? 'Pendidik' }}</p>
+                        <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:#0C4A6E;" class="mb-1">{{ $teacher->name ?? 'Guru' }}</h3>
+                        <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;color:#0EA5E9;">{{ $teacher->subject ?? 'Pendidik' }}</p>
                     </div>
                 @empty
-                    <div class="py-10 text-center col-span-full">
-                        <p class="text-gray-500">Profil guru sedang dipersiapkan</p>
+                    <div class="py-10 text-center col-span-full" style="color:#94A3B8;">
+                        <p>Profil guru sedang dipersiapkan</p>
                     </div>
                 @endforelse
             </div>
-            <div class="mt-12 text-center">
+
+            <div class="mt-10 text-center">
                 <a href="{{ route('teachers') }}"
-                    class="inline-flex items-center px-8 py-3 font-semibold text-white transition-all duration-300 bg-blue-600 shadow-lg hover:bg-blue-700 rounded-xl hover:shadow-xl hover:-translate-y-1">
-                    Lihat Semua Guru
-                    <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" fill="none"
-                        stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
+                   class="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg font-bold text-sm transition-all hover:-translate-y-0.5 border-2"
+                   style="font-family:'Plus Jakarta Sans',sans-serif;border-color:#0EA5E9;color:#0EA5E9;">
+                    Lihat Semua Guru <i class="text-xs fas fa-arrow-right"></i>
                 </a>
             </div>
         </div>
     </section>
 
-    <section id="berita" class="py-20 bg-white border-t border-gray-50">
-        <div class="container px-6 mx-auto">
-            <div class="flex flex-col items-center justify-between gap-8 mb-12 md:flex-row">
-                <div>
-                    <span class="text-sm font-semibold tracking-wider text-blue-700 uppercase">Berita Terkini</span>
-                    <h2 class="mt-2 text-4xl font-bold text-gray-900 font-display">Berita & Pengumuman</h2>
+    {{-- ============================================================
+         BERITA TERKINI
+    ============================================================ --}}
+    <section class="py-20" style="background:white;">
+        <div class="px-6 mx-auto max-w-7xl">
+            <div class="flex flex-col items-start justify-between gap-4 mb-12 md:flex-row md:items-end">
+                <div class="reveal">
+                    <div class="eyebrow">Informasi Terkini</div>
+                    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:#0C4A6E;">Berita & Pengumuman</h2>
+                    <span class="title-underline" style="margin-left:0;margin-right:auto;"></span>
                 </div>
-                <a href="{{ route('news') }}"
-                    class="flex items-center font-semibold text-blue-700 transition-colors hover:text-blue-800">
-                    Lihat Semua <span class="ml-2">→</span>
+                <a href="{{ route('news') }}" class="flex items-center gap-2 text-sm font-semibold transition-all hover:gap-3 reveal"
+                   style="font-family:'Plus Jakarta Sans',sans-serif;color:#0EA5E9;">
+                    Lihat Semua <i class="text-xs fas fa-arrow-right"></i>
                 </a>
             </div>
 
-            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @forelse($latestNews as $news)
-                    <div
-                        class="flex flex-col h-full overflow-hidden transition-all duration-300 bg-white border border-gray-100 shadow-md rounded-xl hover:shadow-xl group">
-                        <div class="relative h-56 overflow-hidden">
+                    <div class="flex flex-col h-full news-card group reveal delay-{{ ($loop->index % 3 + 1) * 100 }}">
+                        <div class="relative h-48 overflow-hidden">
                             @if ($news->featured_image)
                                 <img src="{{ asset('storage/' . $news->featured_image) }}" alt="{{ $news->title }}"
-                                    class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105">
+                                     class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105">
                             @else
-                                <div
-                                    class="flex items-center justify-center w-full h-full text-4xl font-bold text-white bg-blue-600">
+                                <div class="flex items-center justify-center w-full h-full text-4xl font-black text-white"
+                                     style="background:linear-gradient(135deg,#0369A1,#0EA5E9);">
                                     {{ strtoupper(substr($news->title, 0, 1)) }}
                                 </div>
                             @endif
+                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-full" style="background:rgba(14,165,233,0.9);color:white;font-family:'Plus Jakarta Sans',sans-serif;">
+                                    {{ $news->published_at?->format('d M Y') ?? 'Terbaru' }}
+                                </span>
+                            </div>
                         </div>
-                        <div class="flex flex-col flex-1 p-6">
-                            <span
-                                class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full w-fit mb-4">
-                                {{ $news->published_at?->format('d M Y') ?? 'Terbaru' }}
-                            </span>
-                            <h3
-                                class="mb-4 text-base font-bold leading-tight text-gray-900 transition font-display line-clamp-2 group-hover:text-blue-700">
+                        <div class="flex flex-col flex-1 p-5">
+                            <h3 class="mb-3 line-clamp-2"
+                                style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;color:#0C4A6E;line-height:1.5;">
                                 {{ $news->title }}
                             </h3>
-                            <p class="flex-1 mb-6 text-sm leading-relaxed text-gray-600 line-clamp-3">
+                            <p class="flex-1 mb-4 text-sm line-clamp-3" style="font-family:'Inter',sans-serif;color:#64748B;line-height:1.75;">
                                 {{ $news->excerpt ?? Str::limit(strip_tags($news->content), 100) }}
                             </p>
-                            <div class="mb-4 border-t border-gray-100"></div>
-                            <a href="{{ route('news.detail', $news->slug) }}"
-                                class="inline-flex items-center text-sm font-semibold text-blue-600 group/link">
-                                Baca Selengkapnya <i
-                                    class="ml-2 transition-transform fas fa-arrow-right group-hover/link:translate-x-1"></i>
-                            </a>
+                            <div class="pt-3 border-t border-slate-100">
+                                <a href="{{ route('news.detail', $news->slug) }}"
+                                   class="inline-flex items-center gap-2 text-sm font-bold transition-all hover:gap-3"
+                                   style="font-family:'Plus Jakarta Sans',sans-serif;color:#0EA5E9;">
+                                    Baca Selengkapnya <i class="text-xs fas fa-arrow-right"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 @empty
-                    <div class="py-10 text-center col-span-full">
-                        <p class="text-gray-500">Belum ada berita terbaru</p>
+                    <div class="py-10 text-center col-span-full" style="color:#94A3B8;">
+                        <p>Belum ada berita terbaru</p>
                     </div>
                 @endforelse
             </div>
         </div>
     </section>
 
-    {{-- ===== PRESTASI ===== --}}
-    <div class="py-20 bg-linear-to-b from-white to-blue-50">
-        <div class="container px-6 mx-auto">
-            <div class="max-w-3xl mx-auto mb-16 text-center">
-                <span class="text-sm font-semibold tracking-wider text-blue-700 uppercase">Pencapaian Sekolah</span>
-                {{-- FIX: Nama sekolah diambil dari config, bukan hardcode SMK --}}
-                <h2 class="mt-4 mb-6 text-4xl font-bold text-gray-900 font-display">Prestasi Terbaru {{ config('app.name') }}</h2>
+    {{-- ============================================================
+         PRESTASI
+    ============================================================ --}}
+    <section class="py-20" style="background:#F0F9FF;">
+        <div class="px-6 mx-auto max-w-7xl">
+            <div class="text-center mb-14 reveal">
+                <div class="justify-center eyebrow">Pencapaian Kami</div>
+                <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:#0C4A6E;">Prestasi SD Negeri 1 Sekuro</h2>
+                <span class="title-underline"></span>
             </div>
 
-            <div class="grid grid-cols-1 gap-8 mb-12 md:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-5 mb-10 md:grid-cols-2 lg:grid-cols-3">
                 @if ($prestasis->isEmpty())
-                    <div class="col-span-1 py-12 text-center md:col-span-2 lg:col-span-3">
-                        <p class="text-lg text-gray-500">Belum ada prestasi yang dipublikasikan</p>
+                    <div class="py-12 text-center col-span-full" style="color:#94A3B8;">
+                        <p>Belum ada prestasi yang dipublikasikan</p>
                     </div>
                 @else
                     @foreach ($prestasis as $prestasi)
-                        @php
-                            $award = getAwardIcon($prestasi->category);
-                        @endphp
-                        <div
-                            class="flex flex-col h-full overflow-hidden transition-all duration-300 bg-white border border-gray-200 shadow-lg rounded-2xl hover:shadow-2xl group">
-                            <div
-                                class="flex items-center justify-center px-6 py-8 bg-linear-to-br from-gray-50 to-gray-100 shrink-0">
-                                <div
-                                    class="w-24 h-24 bg-linear-to-br {{ $award['bgColor'] }} rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
-                                    <i class="{{ $award['icon'] }} text-white text-5xl"></i>
+                        @php $award = getAwardIcon($prestasi->category); @endphp
+                        <div class="flex flex-col h-full card group reveal delay-{{ ($loop->index % 3 + 1) * 100 }}">
+                            <div class="flex items-center justify-center mb-4 py-7 rounded-xl" style="background:#E0F2FE;">
+                                <div class="flex items-center justify-center w-16 h-16 transition-transform duration-300 rounded-xl group-hover:scale-110"
+                                     style="background:linear-gradient(135deg,#0369A1,#0EA5E9);box-shadow:0 6px 20px rgba(14,165,233,0.3);">
+                                    <i class="{{ $award['icon'] }} text-white text-2xl"></i>
                                 </div>
                             </div>
-
-                            <div class="flex flex-col flex-1 p-6">
-                                <h3 class="mb-2 text-lg font-bold leading-snug text-gray-900 line-clamp-2">
-                                    {{ $prestasi->title }}</h3>
-
-                                @if ($prestasi->category)
-                                    <div
-                                        class="{{ $award['textColor'] }} font-semibold text-xs uppercase tracking-wide mb-3 line-clamp-1">
-                                        {{ $prestasi->category }}
-                                    </div>
+                            <div class="flex flex-col flex-1">
+                                <h3 class="mb-2 line-clamp-2" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;color:#0C4A6E;">{{ $prestasi->title }}</h3>
+                                @if($prestasi->category)
+                                    <span class="mb-3 text-xs font-bold tracking-wide uppercase" style="font-family:'Plus Jakarta Sans',sans-serif;color:#0EA5E9;">{{ $prestasi->category }}</span>
                                 @endif
-
-                                <p class="flex-1 mb-3 text-sm leading-relaxed text-gray-600 line-clamp-2">
-                                    {{ $prestasi->description }}
-                                </p>
-
-                                @if ($prestasi->achievement_date)
-                                    <div class="flex items-center mb-4 text-xs text-gray-500">
-                                        <i class="mr-2 fas fa-calendar"></i>
+                                <p class="flex-1 mb-4 text-sm line-clamp-3" style="font-family:'Inter',sans-serif;color:#64748B;line-height:1.7;">{{ $prestasi->description }}</p>
+                                @if($prestasi->achievement_date)
+                                    <div class="flex items-center gap-2 mb-3 text-xs" style="color:#94A3B8;font-family:'Plus Jakarta Sans',sans-serif;">
+                                        <i class="fas fa-calendar" style="color:#0EA5E9;"></i>
                                         {{ $prestasi->achievement_date->format('d M Y') }}
                                     </div>
                                 @endif
-
-                                <div class="pt-3 mt-auto border-t border-gray-200"></div>
-
-                                {{-- FIX: "Read More" → "Baca Selengkapnya" --}}
-                                <a href="{{ route('prestasi.detail', $prestasi->slug) }}"
-                                    class="inline-block {{ $award['textColor'] }} hover:opacity-80 font-semibold text-sm group/link transition-colors mt-3">
-                                    Baca Selengkapnya <i
-                                        class="ml-2 transition-transform fas fa-arrow-right group-hover/link:translate-x-1"></i>
-                                </a>
+                                <div class="pt-3 mt-auto border-t border-slate-100">
+                                    <a href="{{ route('prestasi.detail', $prestasi->slug) }}"
+                                       class="inline-flex items-center gap-2 text-sm font-bold transition-all hover:gap-3"
+                                       style="font-family:'Plus Jakarta Sans',sans-serif;color:#0EA5E9;">
+                                        Selengkapnya <i class="text-xs fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     @endforeach
@@ -342,106 +316,101 @@
             @if ($prestasis->isNotEmpty())
                 <div class="text-center">
                     <a href="{{ route('prestasi.index') }}"
-                        class="inline-block px-8 py-3 font-semibold text-white transition-all duration-300 bg-blue-600 rounded-lg shadow-lg hover:bg-blue-700 hover:shadow-xl">
-                        Lihat Semua Prestasi <i class="ml-2 fas fa-arrow-right"></i>
+                       class="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg font-bold text-sm transition-all hover:-translate-y-0.5"
+                       style="font-family:'Plus Jakarta Sans',sans-serif;background:#0EA5E9;color:white;box-shadow:0 4px 14px rgba(14,165,233,0.3);">
+                        Lihat Semua Prestasi <i class="text-xs fas fa-arrow-right"></i>
                     </a>
                 </div>
             @endif
         </div>
-    </div>
+    </section>
 
-    <section id="agenda" class="pt-20 pb-8 bg-gradient-to-br from-blue-50 to-white">
-        <div class="container px-6 mx-auto">
-            <div class="flex flex-col items-center justify-between gap-8 mb-12 md:flex-row">
-                <div>
-                    <span class="text-sm font-semibold tracking-wider text-blue-700 uppercase">Jadwal Kegiatan</span>
-                    <h2 class="mt-2 text-4xl font-bold text-gray-900 font-display">Agenda Kegiatan</h2>
+    {{-- ============================================================
+         AGENDA
+    ============================================================ --}}
+    <section class="relative py-20 overflow-hidden" style="background:linear-gradient(135deg,#0369A1 0%,#075985 100%);">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute inset-0" style="background-image:radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);background-size:28px 28px;"></div>
+            <div class="absolute top-0 right-0 rounded-full w-80 h-80" style="background:rgba(255,255,255,0.03);transform:translate(30%,-30%);"></div>
+        </div>
+
+        <div class="relative z-10 px-6 mx-auto max-w-7xl">
+            <div class="flex flex-col items-start justify-between gap-4 mb-12 md:flex-row md:items-end">
+                <div class="reveal">
+                    <div class="eyebrow" style="color:#BAE6FD;">
+                        <span style="background:#BAE6FD;"></span>Jadwal Kegiatan
+                    </div>
+                    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:white;">Agenda Sekolah</h2>
                 </div>
-                <a href="{{ route('agenda') }}"
-                    class="flex items-center font-semibold text-blue-700 transition-colors hover:text-blue-800">
-                    Lihat Semua <span class="ml-2">→</span>
+                <a href="{{ route('agenda') }}" class="flex items-center gap-2 text-sm font-semibold transition-all hover:gap-3 reveal"
+                   style="font-family:'Plus Jakarta Sans',sans-serif;color:#BAE6FD;">
+                    Lihat Semua <i class="text-xs fas fa-arrow-right"></i>
                 </a>
             </div>
 
-            <div class="space-y-4">
+            <div class="space-y-3">
                 @forelse($agendas as $agenda)
-                    @php
-                        $statusClasses = [
-                            'upcoming'  => 'bg-blue-100 text-blue-800',
-                            'completed' => 'bg-gray-100 text-gray-800',
-                        ];
-                        $statusLabels = [
-                            'upcoming'  => 'Mendatang',
-                            'completed' => 'Selesai',
-                        ];
-                        $showTime = $agenda->formatted_time && $agenda->formatted_time !== '00:00';
-                    @endphp
-                    <div class="p-6 transition-shadow duration-300 bg-white border-l-4 border-blue-600 shadow-md rounded-xl hover:shadow-lg">
+                    @php $showTime = $agenda->formatted_time && $agenda->formatted_time !== '00:00'; @endphp
+                    <div class="p-5 transition-all duration-300 rounded-xl hover:translate-x-1 reveal"
+                         style="background:rgba(255,255,255,0.08);border-left:3px solid rgba(186,230,253,0.5);backdrop-filter:blur(4px);">
                         <div class="flex flex-col items-start justify-between gap-4 sm:flex-row">
                             <div class="flex-1">
-                                <h3 class="mb-2 text-lg font-bold text-gray-900 font-display">
-                                    {{ $agenda->title }}
-                                </h3>
-
+                                <h3 class="mb-2" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:white;">{{ $agenda->title }}</h3>
                                 @if($agenda->description)
-                                    <p class="mb-3 text-sm leading-relaxed text-gray-600">
-                                        {{ Str::limit($agenda->description, 150) }}
+                                    <p class="mb-3 text-sm" style="color:rgba(255,255,255,0.55);font-family:'Inter',sans-serif;line-height:1.7;">
+                                        {{ Str::limit($agenda->description, 110) }}
                                     </p>
                                 @endif
-
-                                <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500">
-                                    <span class="flex items-center gap-2">
-                                        <i class="text-blue-600 fas fa-calendar"></i>
-                                        {{ $agenda->event_date->format('d M Y') }}
-                                    </span>
-
+                                <div class="flex flex-wrap gap-4 text-xs" style="color:rgba(255,255,255,0.5);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;">
+                                    <span class="flex items-center gap-1.5"><i class="fas fa-calendar" style="color:#BAE6FD;"></i>{{ $agenda->event_date->format('d M Y') }}</span>
                                     @if($showTime)
-                                        <span class="flex items-center gap-2">
-                                            <i class="text-blue-600 fas fa-clock"></i>
-                                            {{ $agenda->formatted_time }} WIB
-                                        </span>
+                                        <span class="flex items-center gap-1.5"><i class="fas fa-clock" style="color:#BAE6FD;"></i>{{ $agenda->formatted_time }} WIB</span>
                                     @endif
-
                                     @if($agenda->location)
-                                        <span class="flex items-center gap-2">
-                                            <i class="text-red-500 fas fa-map-marker-alt"></i>
-                                            {{ $agenda->location }}
-                                        </span>
+                                        <span class="flex items-center gap-1.5"><i class="fas fa-map-marker-alt" style="color:#BAE6FD;"></i>{{ $agenda->location }}</span>
                                     @endif
                                 </div>
                             </div>
-
-                            <span class="shrink-0 inline-block px-4 py-2 text-sm rounded-full font-bold whitespace-nowrap
-                                {{ $statusClasses[$agenda->status] ?? 'bg-gray-100 text-gray-800' }}">
-                                {{ $statusLabels[$agenda->status] ?? $agenda->status }}
+                            <span class="shrink-0 text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap"
+                                  style="font-family:'Plus Jakarta Sans',sans-serif;{{ $agenda->status === 'upcoming' ? 'background:rgba(186,230,253,0.2);color:#BAE6FD;border:1px solid rgba(186,230,253,0.3);' : 'background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.35);' }}">
+                                {{ $agenda->status === 'upcoming' ? 'Mendatang' : 'Selesai' }}
                             </span>
                         </div>
                     </div>
                 @empty
-                    <div class="p-12 text-center bg-white shadow-sm rounded-xl">
-                        <i class="mb-3 text-3xl text-gray-300 fas fa-calendar-times"></i>
-                        <p class="font-medium text-gray-500">Tidak ada agenda aktif saat ini</p>
+                    <div class="py-10 text-center rounded-xl" style="background:rgba(255,255,255,0.05);">
+                        <p style="color:rgba(255,255,255,0.35);font-family:'Plus Jakarta Sans',sans-serif;">Tidak ada agenda aktif saat ini</p>
                     </div>
                 @endforelse
             </div>
         </div>
     </section>
 
-    {{-- FIX: Hapus CTA PPDB section tengah (sudah ada di Hero & Footer strip) --}}
-    {{-- Diganti dengan section ringan tanpa full-bleed background --}}
-    <section class="pt-4 pb-12 bg-white border-t border-gray-100">
-        <div class="container px-6 mx-auto">
-            <div class="flex flex-col items-center justify-between max-w-3xl gap-6 px-8 py-6 mx-auto sm:flex-row bg-blue-50 rounded-2xl">
-                <div>
-                    <p class="text-lg font-bold leading-tight text-gray-900">Pendaftaran PPDB 2026/2027 Masih Dibuka</p>
-                    <p class="mt-1 text-sm text-gray-500">Segera daftarkan putra-putri Anda sebelum kuota penuh.</p>
+    {{-- ============================================================
+         PPDB CTA
+    ============================================================ --}}
+    <section class="py-14" style="background:white;">
+        <div class="px-6 mx-auto max-w-7xl">
+            <div class="relative overflow-hidden rounded-2xl reveal" style="background:linear-gradient(135deg,#F0F9FF,#E0F2FE);border:1px solid rgba(14,165,233,0.15);">
+                <div class="absolute top-0 right-0 w-48 h-48 rounded-full" style="background:rgba(14,165,233,0.06);transform:translate(20%,-20%);"></div>
+                <div class="flex flex-col items-center justify-between gap-6 px-8 sm:flex-row py-7">
+                    <div class="flex items-center gap-5">
+                        <div class="flex items-center justify-center w-14 h-14 rounded-xl shrink-0" style="background:rgba(14,165,233,0.1);">
+                            <i class="text-xl fas fa-graduation-cap" style="color:#0EA5E9;"></i>
+                        </div>
+                        <div>
+                            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:#0C4A6E;margin:0;">Penerimaan Peserta Didik Baru 2026/2027</p>
+                            <p class="text-sm mt-0.5" style="font-family:'Inter',sans-serif;color:#64748B;">Daftarkan putra-putri Anda sekarang sebelum kuota penuh.</p>
+                        </div>
+                    </div>
+                    <a href="{{ route('ppdb') }}"
+                       class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
+                       style="background:#0EA5E9;color:white;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 4px 14px rgba(14,165,233,0.3);">
+                        <i class="fas fa-graduation-cap"></i> Daftar Sekarang
+                    </a>
                 </div>
-                <a href="{{ route('ppdb') }}"
-                    class="shrink-0 inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-7 rounded-xl text-sm shadow-md shadow-blue-200 transition-all hover:-translate-y-0.5 whitespace-nowrap">
-                    <i class="fas fa-graduation-cap"></i>
-                    Daftar Sekarang →
-                </a>
             </div>
         </div>
     </section>
+
 </div>

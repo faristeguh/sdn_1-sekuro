@@ -1,0 +1,868 @@
+1773387555s:48974:"<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="Oq5fJHY7YoNJGB8zalRdxbUgSOwr3nnW1X6zjYuk">
+    <title>SD Negeri 1 Sekuro</title>
+    <link rel="shortcut icon" href="http://localhost:8000/storage/PPLG.png" type="image/x-icon">
+    <link rel="preload" as="style" href="http://localhost:8000/build/assets/app-TIGJZ7BR.css" /><link rel="modulepreload" as="script" href="http://localhost:8000/build/assets/app-SxBA72Km.js" /><link rel="modulepreload" as="script" href="http://localhost:8000/build/assets/chunk-42ANG6Sg.js" /><link rel="stylesheet" href="http://localhost:8000/build/assets/app-TIGJZ7BR.css" data-navigate-track="reload" /><script type="module" src="http://localhost:8000/build/assets/app-SxBA72Km.js" data-navigate-track="reload"></script>    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .font-display,
+        .nav-link,
+        .btn-primary,
+        .btn-secondary,
+        .dropdown-item,
+        .mobile-nav-link,
+        .eyebrow,
+        .badge-primary,
+        .badge-light,
+        .stat-number,
+        .stat-label,
+        .mobile-section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* TOP BAR */
+        .topbar {
+            background: #0369A1;
+            color: rgba(255, 255, 255, 0.7);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 7px 0;
+        }
+
+        .topbar a:hover {
+            color: white;
+        }
+
+        /* MAIN NAV */
+        .main-nav {
+            background: white;
+            border-bottom: 1px solid rgba(14, 165, 233, 0.1);
+            box-shadow: 0 1px 12px rgba(14, 165, 233, 0.08);
+        }
+
+        /* DROPDOWN */
+        .has-dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            min-width: 220px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 16px 48px rgba(14, 165, 233, 0.14);
+            border: 1px solid rgba(14, 165, 233, 0.08);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.22s cubic-bezier(.4, 0, .2, 1);
+            z-index: 200;
+            padding: 6px;
+        }
+
+        .has-dropdown:hover .dropdown-menu,
+        .has-dropdown:focus-within .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-left: 1px solid rgba(14, 165, 233, 0.08);
+            border-top: 1px solid rgba(14, 165, 233, 0.08);
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            color: #1E293B;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.15s;
+            text-decoration: none;
+        }
+
+        .dropdown-item:hover {
+            background: #F0F9FF;
+            color: #0EA5E9;
+            padding-left: 16px;
+        }
+
+        .dropdown-item i {
+            width: 16px;
+            color: #0EA5E9;
+            font-size: 12px;
+        }
+
+        /* NAV LINK */
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1E293B;
+            padding: 6px 2px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0EA5E9;
+            border-bottom-color: #0EA5E9;
+        }
+
+        .nav-link .chevron {
+            font-size: 10px;
+            transition: transform 0.2s;
+        }
+
+        .has-dropdown:hover .nav-link .chevron {
+            transform: rotate(180deg);
+        }
+
+        /* MOBILE DRAWER */
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #1E293B;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+
+        .mobile-nav-link:hover {
+            background: #F0F9FF;
+            color: #0EA5E9;
+        }
+
+        .mobile-section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #0EA5E9;
+            padding: 10px 12px 4px;
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background: #0C4A6E;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .site-footer h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #38BDF8;
+            margin-bottom: 16px;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 13px;
+            transition: color 0.2s;
+            text-decoration: none;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .footer-link i {
+            font-size: 10px;
+            color: #38BDF8;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+
+        .footer-link:hover i {
+            opacity: 1;
+        }
+
+        /* TITLE UNDERLINE */
+        .title-underline {
+            display: block;
+            width: 40px;
+            height: 3px;
+            background: #0EA5E9;
+            border-radius: 2px;
+            margin: 10px auto 0;
+        }
+    </style>
+</head>
+
+<body class="antialiased" style="background:#F0F9FF;">
+
+    
+    <div class="hidden topbar md:block">
+        <div class="flex items-center justify-between px-6 mx-auto max-w-7xl">
+            <span class="flex items-center gap-2">
+                <i class="fas fa-map-marker-alt" style="color:#38BDF8;"></i>
+                Desa Sekuro RT.31 RW.07, Kec. Mlonggo, Kab. Jepara 59452
+            </span>
+            <div class="flex items-center gap-5">
+                <span class="flex items-center gap-1.5">
+                    <i class="fas fa-envelope" style="color:#38BDF8;"></i>
+                    info@sdnegeri2sekuro.sch.id
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <i class="fas fa-globe" style="color:#38BDF8;"></i>
+                    www.sdnegeri2sekuro.sch.id
+                </span>
+            </div>
+        </div>
+    </div>
+
+    
+    <nav class="sticky top-0 z-50 main-nav">
+        <div class="flex items-center justify-between gap-6 px-6 mx-auto max-w-7xl" style="height:70px;">
+
+            
+            <a href="http://localhost:8000" class="flex items-center gap-3 shrink-0">
+                <div class="flex items-center justify-center overflow-hidden w-11 h-11 rounded-xl"
+                    style="background:linear-gradient(135deg,#0369A1,#0EA5E9);">
+                    <img src="http://localhost:8000/storage/logo-sdn2sekuro.png" alt="Logo" class="object-contain w-9 h-9">
+                </div>
+                <div>
+                    <div
+                        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:#0C4A6E;line-height:1.2;">
+                        SD Negeri 1 Sekuro
+                    </div>
+                    <div
+                        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:9px;font-weight:600;color:#0EA5E9;letter-spacing:0.12em;text-transform:uppercase;">
+                        Kec. Mlonggo · Kab. Jepara
+                    </div>
+                </div>
+            </a>
+
+            
+            <ul class="items-center hidden gap-1 lg:flex">
+                <li>
+                    <a href="http://localhost:8000" class="nav-link">
+                        <i class="text-xs fas fa-home"></i> Beranda
+                    </a>
+                </li>
+                <li class="has-dropdown">
+                    <a href="#" class="nav-link">
+                        <i class="text-xs fas fa-user-circle"></i> Profil
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="http://localhost:8000/about?section=sambutan" class="dropdown-item"><i
+                                class="fas fa-user-tie"></i> Sambutan Kepala Sekolah</a>
+                        <a href="http://localhost:8000/about?section=visi-misi" class="dropdown-item"><i
+                                class="fas fa-bullseye"></i> Visi & Misi</a>
+                        <a href="http://localhost:8000/about?section=tentang" class="dropdown-item"><i
+                                class="fas fa-info-circle"></i> Tentang Kami</a>
+                        <a href="http://localhost:8000/teachers" class="dropdown-item"><i
+                                class="fas fa-chalkboard-teacher"></i> Tenaga Pendidik</a>
+                    </div>
+                </li>
+                <li class="has-dropdown">
+                    <a href="#" class="nav-link">
+                        <i class="text-xs fas fa-book-open"></i> Akademik
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="http://localhost:8000/mata-pelajaran" class="dropdown-item"><i class="fas fa-book"></i> Mata
+                            Pelajaran</a>
+                        <a href="http://localhost:8000/peraturan" class="dropdown-item"><i class="fas fa-gavel"></i> Peraturan
+                            Sekolah</a>
+                        <a href="http://localhost:8000/news" class="dropdown-item"><i class="fas fa-newspaper"></i> Berita</a>
+                        <a href="http://localhost:8000/prestasi" class="dropdown-item"><i class="fas fa-trophy"></i>
+                            Prestasi</a>
+                        <a href="http://localhost:8000/facilities" class="dropdown-item"><i class="fas fa-building"></i>
+                            Fasilitas</a>
+                    </div>
+                </li>
+                <li class="has-dropdown">
+                    <a href="#" class="nav-link">
+                        <i class="text-xs fas fa-calendar-alt"></i> Kegiatan
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="http://localhost:8000/agenda" class="dropdown-item"><i class="fas fa-calendar-check"></i>
+                            Agenda</a>
+                        <a href="http://localhost:8000/gallery" class="dropdown-item"><i class="fas fa-images"></i> Galeri</a>
+                    </div>
+                </li>
+            </ul>
+
+            
+            <div class="items-center hidden gap-3 lg:flex shrink-0">
+                <a href="http://localhost:8000/ppdb"
+                    class="flex items-center gap-2 font-bold text-sm px-5 py-2.5 rounded-lg transition-all hover:-translate-y-0.5"
+                    style="background:#0EA5E9;color:white;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 4px 14px rgba(14,165,233,0.3);">
+                    <i class="fas fa-graduation-cap"></i> PPDB
+                </a>
+                <a href="#kontak"
+                    class="flex items-center gap-2 font-bold text-sm px-5 py-2.5 rounded-lg border-2 transition-all hover:-translate-y-0.5"
+                    style="border-color:#0EA5E9;color:#0EA5E9;font-family:'Plus Jakarta Sans',sans-serif;">
+                    <i class="fas fa-envelope"></i> Kontak
+                </a>
+            </div>
+
+            
+            <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg flex flex-col gap-1.5">
+                <span class="w-6 h-0.5 rounded transition-all" style="background:#1E293B;" id="bar1"></span>
+                <span class="w-6 h-0.5 rounded transition-all" style="background:#1E293B;" id="bar2"></span>
+                <span class="w-6 h-0.5 rounded transition-all" style="background:#1E293B;" id="bar3"></span>
+            </button>
+        </div>
+    </nav>
+
+    
+    <div id="mobileOverlay"
+        class="fixed inset-0 z-40 transition-opacity duration-300 opacity-0 pointer-events-none lg:hidden bg-black/40 backdrop-blur-sm">
+    </div>
+
+    
+    <div id="mobileDrawer"
+        class="fixed top-0 right-0 z-50 h-full overflow-y-auto transition-transform duration-300 transform translate-x-full bg-white shadow-2xl lg:hidden w-80">
+        <div class="p-5">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center justify-center w-9 h-9 rounded-xl"
+                        style="background:linear-gradient(135deg,#0369A1,#0EA5E9);">
+                        <span
+                            style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;color:white;">SD</span>
+                    </div>
+                    <span
+                        style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:#0C4A6E;font-size:13px;">SD
+                        Negeri 2 Sekuro</span>
+                </div>
+                <button id="closeMobileMenu"
+                    class="flex items-center justify-center w-8 h-8 text-xl rounded-lg text-slate-400 hover:bg-slate-100">×</button>
+            </div>
+            <nav class="space-y-0.5">
+                <a href="http://localhost:8000" class="mobile-nav-link"><i class="w-5 text-center fas fa-home"
+                        style="color:#0EA5E9;"></i> Beranda</a>
+                <div class="mobile-section-title">Profil</div>
+                <a href="http://localhost:8000/about?section=sambutan" class="mobile-nav-link"><i
+                        class="w-5 text-center fas fa-user-tie" style="color:#0EA5E9;"></i> Sambutan Kepala
+                    Sekolah</a>
+                <a href="http://localhost:8000/about?section=visi-misi" class="mobile-nav-link"><i
+                        class="w-5 text-center fas fa-bullseye" style="color:#0EA5E9;"></i> Visi & Misi</a>
+                <a href="http://localhost:8000/about?section=tentang" class="mobile-nav-link"><i
+                        class="w-5 text-center fas fa-info-circle" style="color:#0EA5E9;"></i> Tentang Kami</a>
+                <a href="http://localhost:8000/teachers" class="mobile-nav-link"><i
+                        class="w-5 text-center fas fa-chalkboard-teacher" style="color:#0EA5E9;"></i> Tenaga
+                    Pendidik</a>
+                <div class="mobile-section-title">Akademik</div>
+                <a href="http://localhost:8000/mata-pelajaran" class="mobile-nav-link"><i
+                        class="w-5 text-center fas fa-book" style="color:#0EA5E9;"></i> Mata Pelajaran</a>
+                <a href="http://localhost:8000/peraturan" class="mobile-nav-link"><i class="w-5 text-center fas fa-gavel"
+                        style="color:#0EA5E9;"></i> Peraturan Sekolah</a>
+                <a href="http://localhost:8000/news" class="mobile-nav-link"><i class="w-5 text-center fas fa-newspaper"
+                        style="color:#0EA5E9;"></i> Berita</a>
+                <a href="http://localhost:8000/prestasi" class="mobile-nav-link"><i
+                        class="w-5 text-center fas fa-trophy" style="color:#0EA5E9;"></i> Prestasi</a>
+                <a href="http://localhost:8000/facilities" class="mobile-nav-link"><i
+                        class="w-5 text-center fas fa-building" style="color:#0EA5E9;"></i> Fasilitas</a>
+                <div class="mobile-section-title">Kegiatan</div>
+                <a href="http://localhost:8000/agenda" class="mobile-nav-link"><i
+                        class="w-5 text-center fas fa-calendar-check" style="color:#0EA5E9;"></i> Agenda</a>
+                <a href="http://localhost:8000/gallery" class="mobile-nav-link"><i class="w-5 text-center fas fa-images"
+                        style="color:#0EA5E9;"></i> Galeri</a>
+                <div class="flex flex-col gap-3 pt-5 mt-4 border-t border-slate-100">
+                    <a href="http://localhost:8000/ppdb"
+                        class="flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-white rounded-lg"
+                        style="background:#0EA5E9;font-family:'Plus Jakarta Sans',sans-serif;">
+                        <i class="fas fa-graduation-cap"></i> PPDB
+                    </a>
+                    <a href="#kontak"
+                        class="flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold border-2 rounded-lg"
+                        style="border-color:#0EA5E9;color:#0EA5E9;font-family:'Plus Jakarta Sans',sans-serif;">
+                        <i class="fas fa-envelope"></i> Kontak
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    
+    <main>
+        <div wire:snapshot="{&quot;data&quot;:{&quot;search&quot;:&quot;&quot;,&quot;paginators&quot;:[{&quot;page&quot;:1},{&quot;s&quot;:&quot;arr&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;D2Kxc5tSc4Pc9lYGOpnM&quot;,&quot;name&quot;:&quot;pages.news&quot;,&quot;path&quot;:&quot;news&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;id&quot;},&quot;checksum&quot;:&quot;1e69921b2176157e645595de833a4710b8125d982cfdee431cc46fc5ba44e114&quot;}" wire:effects="{&quot;url&quot;:{&quot;search&quot;:{&quot;as&quot;:null,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null},&quot;paginators.page&quot;:{&quot;as&quot;:&quot;page&quot;,&quot;use&quot;:&quot;push&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null}}}" wire:id="D2Kxc5tSc4Pc9lYGOpnM" style="background:#F0F9FF;min-height:100vh;">
+
+    
+    <div class="page-hero">
+        <div class="relative z-10 px-6 mx-auto max-w-7xl">
+            <div class="breadcrumb">
+                <a href="http://localhost:8000">Beranda</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Berita</span>
+            </div>
+            <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:white;margin:0 0 8px;">Berita & Pengumuman</h1>
+            <p style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.7);font-size:15px;">Informasi terkini kegiatan dan pengumuman SD Negeri 2 Sekuro</p>
+        </div>
+    </div>
+
+    <section class="py-14">
+        <div class="px-6 mx-auto max-w-7xl">
+
+            
+            <div class="max-w-lg mb-12 reveal">
+                <div class="relative">
+                    <i class="absolute text-sm -translate-y-1/2 fas fa-search left-4 top-1/2" style="color:#94A3B8;"></i>
+                    <input type="text"
+                           wire:model.live="search"
+                           placeholder="Cari berita atau pengumuman..."
+                           class="w-full pl-11 pr-5 py-3.5 rounded-xl outline-none transition-all"
+                           style="background:white;border:1.5px solid rgba(14,165,233,0.15);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:#334155;"
+                           onfocus="this.style.borderColor='#0EA5E9';"
+                           onblur="this.style.borderColor='rgba(14,165,233,0.15)';">
+                </div>
+            </div>
+
+            
+            <div class="grid gap-6 mb-12 md:grid-cols-2 lg:grid-cols-3" wire:loading.class="transition-opacity opacity-50">
+                <!--[if BLOCK]><![endif]-->                    <div class="flex flex-col h-full news-card group reveal delay-100">
+                        <div class="relative h-48 overflow-hidden">
+                            <!--[if BLOCK]><![endif]-->                                <div class="flex items-center justify-center w-full h-full text-4xl font-black text-white"
+                                     style="background:linear-gradient(135deg,#0369A1,#0EA5E9);">
+                                    P
+                                </div>
+                            <!--[if ENDBLOCK]><![endif]-->                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-full" style="background:rgba(14,165,233,0.9);color:white;font-family:'Plus Jakarta Sans',sans-serif;">
+                                    13 Mar 2026
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col flex-1 p-5">
+                            <h3 class="mb-3 line-clamp-2"
+                                style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;color:#0C4A6E;line-height:1.5;">
+                                Pembangunan Perpustakaan Baru Segera Dimulai
+                            </h3>
+                            <p class="flex-1 mb-4 text-sm line-clamp-3" style="font-family:'Inter',sans-serif;color:#64748B;line-height:1.75;">
+                                SD Negeri 1 Sekuro akan segera memulai pembangunan gedung perpustakaan baru yang lebih modern dan nyaman untuk para siswa.
+                            </p>
+                            <div class="pt-3 border-t border-slate-100">
+                                <a href="http://localhost:8000/news/pembangunan-perpustakaan-baru-segera-dimulai"
+                                   class="inline-flex items-center gap-2 text-sm font-bold transition-all hover:gap-3"
+                                   style="font-family:'Plus Jakarta Sans',sans-serif;color:#0EA5E9;">
+                                    Baca Selengkapnya <i class="text-xs fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                                    <div class="flex flex-col h-full news-card group reveal delay-200">
+                        <div class="relative h-48 overflow-hidden">
+                            <!--[if BLOCK]><![endif]-->                                <div class="flex items-center justify-center w-full h-full text-4xl font-black text-white"
+                                     style="background:linear-gradient(135deg,#0369A1,#0EA5E9);">
+                                    P
+                                </div>
+                            <!--[if ENDBLOCK]><![endif]-->                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-full" style="background:rgba(14,165,233,0.9);color:white;font-family:'Plus Jakarta Sans',sans-serif;">
+                                    12 Mar 2026
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col flex-1 p-5">
+                            <h3 class="mb-3 line-clamp-2"
+                                style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;color:#0C4A6E;line-height:1.5;">
+                                Pengumuman Jadwal Penerimaan Rapor Semester Ganjil
+                            </h3>
+                            <p class="flex-1 mb-4 text-sm line-clamp-3" style="font-family:'Inter',sans-serif;color:#64748B;line-height:1.75;">
+                                Penerimaan rapor semester ganjil tahun ajaran 2024/2025 akan dilaksanakan pada akhir bulan ini. Orang tua diharap hadir.
+                            </p>
+                            <div class="pt-3 border-t border-slate-100">
+                                <a href="http://localhost:8000/news/pengumuman-jadwal-penerimaan-rapor-semester-ganjil"
+                                   class="inline-flex items-center gap-2 text-sm font-bold transition-all hover:gap-3"
+                                   style="font-family:'Plus Jakarta Sans',sans-serif;color:#0EA5E9;">
+                                    Baca Selengkapnya <i class="text-xs fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                                    <div class="flex flex-col h-full news-card group reveal delay-300">
+                        <div class="relative h-48 overflow-hidden">
+                            <!--[if BLOCK]><![endif]-->                                <div class="flex items-center justify-center w-full h-full text-4xl font-black text-white"
+                                     style="background:linear-gradient(135deg,#0369A1,#0EA5E9);">
+                                    K
+                                </div>
+                            <!--[if ENDBLOCK]><![endif]-->                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-full" style="background:rgba(14,165,233,0.9);color:white;font-family:'Plus Jakarta Sans',sans-serif;">
+                                    11 Mar 2026
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col flex-1 p-5">
+                            <h3 class="mb-3 line-clamp-2"
+                                style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;color:#0C4A6E;line-height:1.5;">
+                                Kegiatan Bakti Sosial dalam Rangka HUT RI ke-79
+                            </h3>
+                            <p class="flex-1 mb-4 text-sm line-clamp-3" style="font-family:'Inter',sans-serif;color:#64748B;line-height:1.75;">
+                                Seluruh warga sekolah SD Negeri 1 Sekuro menggelar kegiatan bakti sosial berupa pembagian sembako dan bersih-bersih lingkungan.
+                            </p>
+                            <div class="pt-3 border-t border-slate-100">
+                                <a href="http://localhost:8000/news/kegiatan-bakti-sosial-hut-ri-ke-79"
+                                   class="inline-flex items-center gap-2 text-sm font-bold transition-all hover:gap-3"
+                                   style="font-family:'Plus Jakarta Sans',sans-serif;color:#0EA5E9;">
+                                    Baca Selengkapnya <i class="text-xs fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                                    <div class="flex flex-col h-full news-card group reveal delay-100">
+                        <div class="relative h-48 overflow-hidden">
+                            <!--[if BLOCK]><![endif]-->                                <div class="flex items-center justify-center w-full h-full text-4xl font-black text-white"
+                                     style="background:linear-gradient(135deg,#0369A1,#0EA5E9);">
+                                    S
+                                </div>
+                            <!--[if ENDBLOCK]><![endif]-->                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-full" style="background:rgba(14,165,233,0.9);color:white;font-family:'Plus Jakarta Sans',sans-serif;">
+                                    09 Mar 2026
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col flex-1 p-5">
+                            <h3 class="mb-3 line-clamp-2"
+                                style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;color:#0C4A6E;line-height:1.5;">
+                                Siswa SD Negeri 1 Sekuro Raih Prestasi di Kompetisi Sains
+                            </h3>
+                            <p class="flex-1 mb-4 text-sm line-clamp-3" style="font-family:'Inter',sans-serif;color:#64748B;line-height:1.75;">
+                                Tiga siswa SD Negeri 1 Sekuro berhasil meraih medali dalam Kompetisi Sains Tingkat Kabupaten yang diselenggarakan bulan ini.
+                            </p>
+                            <div class="pt-3 border-t border-slate-100">
+                                <a href="http://localhost:8000/news/siswa-sd-Negeri%201%20Sekuro-raih-prestasi-kompetisi-sains"
+                                   class="inline-flex items-center gap-2 text-sm font-bold transition-all hover:gap-3"
+                                   style="font-family:'Plus Jakarta Sans',sans-serif;color:#0EA5E9;">
+                                    Baca Selengkapnya <i class="text-xs fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                                    <div class="flex flex-col h-full news-card group reveal delay-200">
+                        <div class="relative h-48 overflow-hidden">
+                            <!--[if BLOCK]><![endif]-->                                <div class="flex items-center justify-center w-full h-full text-4xl font-black text-white"
+                                     style="background:linear-gradient(135deg,#0369A1,#0EA5E9);">
+                                    P
+                                </div>
+                            <!--[if ENDBLOCK]><![endif]-->                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-full" style="background:rgba(14,165,233,0.9);color:white;font-family:'Plus Jakarta Sans',sans-serif;">
+                                    06 Mar 2026
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col flex-1 p-5">
+                            <h3 class="mb-3 line-clamp-2"
+                                style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;color:#0C4A6E;line-height:1.5;">
+                                Program Literasi Dini Resmi Diluncurkan
+                            </h3>
+                            <p class="flex-1 mb-4 text-sm line-clamp-3" style="font-family:'Inter',sans-serif;color:#64748B;line-height:1.75;">
+                                SD Negeri 1 Sekuro meluncurkan program literasi dini untuk meningkatkan kemampuan membaca dan menulis siswa kelas awal.
+                            </p>
+                            <div class="pt-3 border-t border-slate-100">
+                                <a href="http://localhost:8000/news/program-literasi-dini-resmi-diluncurkan"
+                                   class="inline-flex items-center gap-2 text-sm font-bold transition-all hover:gap-3"
+                                   style="font-family:'Plus Jakarta Sans',sans-serif;color:#0EA5E9;">
+                                    Baca Selengkapnya <i class="text-xs fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                                    <div class="flex flex-col h-full news-card group reveal delay-300">
+                        <div class="relative h-48 overflow-hidden">
+                            <!--[if BLOCK]><![endif]-->                                <div class="flex items-center justify-center w-full h-full text-4xl font-black text-white"
+                                     style="background:linear-gradient(135deg,#0369A1,#0EA5E9);">
+                                    P
+                                </div>
+                            <!--[if ENDBLOCK]><![endif]-->                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-full" style="background:rgba(14,165,233,0.9);color:white;font-family:'Plus Jakarta Sans',sans-serif;">
+                                    03 Mar 2026
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col flex-1 p-5">
+                            <h3 class="mb-3 line-clamp-2"
+                                style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;color:#0C4A6E;line-height:1.5;">
+                                Pembukaan Tahun Ajaran 2024/2025
+                            </h3>
+                            <p class="flex-1 mb-4 text-sm line-clamp-3" style="font-family:'Inter',sans-serif;color:#64748B;line-height:1.75;">
+                                Selamat datang di tahun ajaran baru! Seluruh siswa dan guru memulai tahun ajaran 2024/2025 dengan penuh semangat dan harapan.
+                            </p>
+                            <div class="pt-3 border-t border-slate-100">
+                                <a href="http://localhost:8000/news/pembukaan-tahun-ajaran-2024-2025"
+                                   class="inline-flex items-center gap-2 text-sm font-bold transition-all hover:gap-3"
+                                   style="font-family:'Plus Jakarta Sans',sans-serif;color:#0EA5E9;">
+                                    Baca Selengkapnya <i class="text-xs fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                <!--[if ENDBLOCK]><![endif]-->            </div>
+
+            <div class="flex justify-center mt-4">
+                <div>
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></div>
+
+            </div>
+        </div>
+    </section>
+</div>
+    </main>
+
+    
+    <footer id="kontak" class="site-footer">
+        <div class="px-6 pb-10 mx-auto max-w-7xl pt-14">
+            <div class="grid grid-cols-1 gap-10 pb-10 border-b sm:grid-cols-2 lg:grid-cols-4 border-white/10">
+
+                
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="flex items-center justify-center w-11 h-11 rounded-xl shrink-0"
+                            style="background:rgba(56,189,248,0.15);">
+                            <span
+                                style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:#38BDF8;font-size:13px;">SD</span>
+                        </div>
+                        <div>
+                            <div
+                                style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:800;color:white;line-height:1.2;">
+                                SD Negeri 1 Sekuro</div>
+                            <div
+                                style="font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:600;color:#38BDF8;letter-spacing:0.1em;text-transform:uppercase;">
+                                Kab. Jepara</div>
+                        </div>
+                    </div>
+                    <p class="mb-6 text-sm leading-relaxed" style="color:rgba(255,255,255,0.5);">
+                        NPSN 20318313 · Akreditasi A · Berdiri sejak 1 Agustus 1965
+                    </p>
+                    <div class="flex gap-2">
+                        <a href="#"
+                            class="w-9 h-9 rounded-lg flex items-center justify-center transition-all hover:-translate-y-0.5"
+                            style="background:rgba(255,255,255,0.08);"><i class="text-xs fab fa-facebook-f"
+                                style="color:rgba(255,255,255,0.6);"></i></a>
+                        <a href="#"
+                            class="w-9 h-9 rounded-lg flex items-center justify-center transition-all hover:-translate-y-0.5"
+                            style="background:rgba(255,255,255,0.08);"><i class="text-xs fab fa-instagram"
+                                style="color:rgba(255,255,255,0.6);"></i></a>
+                        <a href="#"
+                            class="w-9 h-9 rounded-lg flex items-center justify-center transition-all hover:-translate-y-0.5"
+                            style="background:rgba(255,255,255,0.08);"><i class="text-xs fab fa-youtube"
+                                style="color:rgba(255,255,255,0.6);"></i></a>
+                    </div>
+                </div>
+
+                
+                <div>
+                    <h4>Halaman</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="http://localhost:8000" class="footer-link"><i
+                                    class="fas fa-chevron-right"></i>Beranda</a></li>
+                        <li><a href="http://localhost:8000/about" class="footer-link"><i
+                                    class="fas fa-chevron-right"></i>Tentang Kami</a></li>
+                        <li><a href="http://localhost:8000/teachers" class="footer-link"><i
+                                    class="fas fa-chevron-right"></i>Tenaga Pendidik</a></li>
+                        <li><a href="http://localhost:8000/mata-pelajaran" class="footer-link"><i
+                                    class="fas fa-chevron-right"></i>Mata Pelajaran</a></li>
+                        <li><a href="http://localhost:8000/peraturan" class="footer-link"><i
+                                    class="fas fa-chevron-right"></i>Peraturan</a></li>
+                        <li><a href="http://localhost:8000/prestasi" class="footer-link"><i
+                                    class="fas fa-chevron-right"></i>Prestasi</a></li>
+                        <li><a href="http://localhost:8000/facilities" class="footer-link"><i
+                                    class="fas fa-chevron-right"></i>Fasilitas</a></li>
+                        <li><a href="http://localhost:8000/gallery" class="footer-link"><i
+                                    class="fas fa-chevron-right"></i>Galeri</a></li>
+                    </ul>
+                </div>
+
+                
+                <div>
+                    <h4>Kontak</h4>
+                    <ul class="mb-4 space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
+                                style="background:rgba(56,189,248,0.12);">
+                                <i class="text-xs fas fa-envelope" style="color:#38BDF8;"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs mb-0.5" style="color:rgba(255,255,255,0.35);">Email</p>
+                                <a href="mailto:info@sdnegeri2sekuro.sch.id"
+                                    class="font-medium transition-colors hover:text-white"
+                                    style="color:rgba(255,255,255,0.7);font-size:12.5px;">info@sdnegeri2sekuro.sch.id</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
+                                style="background:rgba(56,189,248,0.12);">
+                                <i class="text-xs fas fa-map-marker-alt" style="color:#38BDF8;"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs mb-0.5" style="color:rgba(255,255,255,0.35);">Alamat</p>
+                                <span style="color:rgba(255,255,255,0.7);font-size:12.5px;line-height:1.6;">Desa Sekuro
+                                    RT.31 RW.07,<br>Kec. Mlonggo, Kab. Jepara</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="overflow-hidden h-28 rounded-xl ring-1 ring-white/10">
+                        <iframe class="w-full h-full"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d416.47089585177383!2d110.6972552!3d-6.5087009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e71186582416887%3A0xd9db267090935fa7!2sSD%20Negeri%202%20Sekuro!5e1!3m2!1sen!2sus!4v1773349973529!5m2!1sen!2sus"
+                            allowfullscreen loading="lazy" style="border:0;"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+                
+                <div>
+                    <h4>Jam Operasional</h4>
+                    <ul class="mb-6 space-y-1">
+                        <li class="flex items-center justify-between py-2.5 border-b border-white/10">
+                            <span class="text-xs" style="color:rgba(255,255,255,0.5);">Senin – Jumat</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full"
+                                style="background:rgba(56,189,248,0.12);color:#38BDF8;font-family:'Plus Jakarta Sans',sans-serif;">07:00
+                                – 14:00</span>
+                        </li>
+                        <li class="flex items-center justify-between py-2.5 border-b border-white/10">
+                            <span class="text-xs" style="color:rgba(255,255,255,0.5);">Sabtu</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full"
+                                style="background:rgba(56,189,248,0.12);color:#38BDF8;font-family:'Plus Jakarta Sans',sans-serif;">07:00
+                                – 12:00</span>
+                        </li>
+                        <li class="flex items-center justify-between py-2.5">
+                            <span class="text-xs" style="color:rgba(255,255,255,0.5);">Minggu</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full"
+                                style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.35);font-family:'Plus Jakarta Sans',sans-serif;">Libur</span>
+                        </li>
+                    </ul>
+                    <div class="p-4 rounded-xl"
+                        style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.15);">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <i class="text-xs fas fa-info-circle" style="color:#38BDF8;"></i>
+                            <span class="text-xs font-bold"
+                                style="color:#38BDF8;font-family:'Plus Jakarta Sans',sans-serif;">Info PPDB</span>
+                        </div>
+                        <p class="mb-2 text-xs leading-relaxed" style="color:rgba(255,255,255,0.45);">Pendaftaran
+                            peserta didik baru dibuka setiap awal tahun ajaran.</p>
+                        <a href="http://localhost:8000/ppdb"
+                            class="inline-flex items-center gap-1 text-xs font-bold transition-colors hover:opacity-80"
+                            style="color:#38BDF8;font-family:'Plus Jakarta Sans',sans-serif;">
+                            Lihat info PPDB <i class="text-xs fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="flex flex-col items-center justify-between gap-3 pt-6 md:flex-row">
+                <p class="text-xs" style="color:rgba(255,255,255,0.3);">
+                    © 2026 <span
+                        style="color:rgba(255,255,255,0.5);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;">SD
+                        Negeri 2 Sekuro</span>. Semua hak dilindungi.
+                </p>
+                <div class="flex items-center gap-1 text-xs" style="color:rgba(255,255,255,0.3);">
+                    <a href="http://localhost:8000/privacy-policy"
+                        class="px-3 py-1 transition rounded-lg hover:text-white/60">Kebijakan Privasi</a>
+                    <span style="color:rgba(255,255,255,0.15);">·</span>
+                    <a href="http://localhost:8000/terms-and-conditions" class="px-3 py-1 transition rounded-lg hover:text-white/60">Syarat
+                        & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script>
+        const btn = document.getElementById('mobileMenuBtn');
+        const drawer = document.getElementById('mobileDrawer');
+        const overlay = document.getElementById('mobileOverlay');
+        const closeBtn = document.getElementById('closeMobileMenu');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+
+        function openMenu() {
+            drawer.classList.remove('translate-x-full');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            bar1.style.transform = 'translateY(8px) rotate(45deg)';
+            bar2.style.opacity = '0';
+            bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            drawer.classList.add('translate-x-full');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            bar1.style.transform = '';
+            bar2.style.opacity = '';
+            bar3.style.transform = '';
+            document.body.style.overflow = '';
+        }
+        btn.addEventListener('click', openMenu);
+        closeBtn.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+    </script>
+
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+
+</html>
+";

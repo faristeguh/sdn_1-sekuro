@@ -1,69 +1,77 @@
-<div>
-    <!-- Hero Section -->
-    <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-12">
-        <div class="container mx-auto px-4">
-            <a href="{{ route('prestasi.index') }}" class="text-blue-100 hover:text-white transition mb-4 inline-block">
-                <i class="fas fa-arrow-left mr-2"></i> Kembali ke Prestasi
-            </a>
-            <h1 class="text-4xl font-bold">{{ $prestasi->title }}</h1>
-            <div class="flex flex-wrap gap-4 mt-4">
+<div style="background:#F0F9FF;min-height:100vh;">
+
+    {{-- PAGE HERO --}}
+    <div class="page-hero">
+        <div class="relative z-10 max-w-6xl px-6 mx-auto">
+            <div class="breadcrumb">
+                <a href="{{ route('home') }}">Beranda</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="{{ route('prestasi.index') }}">Prestasi</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Detail</span>
+            </div>
+            <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:800;color:white;margin:0 0 10px;line-height:1.3;">{{ $prestasi->title }}</h1>
+            <div class="flex flex-wrap gap-3">
                 @if($prestasi->category)
-                    <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold">{{ $prestasi->category }}</span>
+                    <span class="badge-white">{{ $prestasi->category }}</span>
                 @endif
                 @if($prestasi->achievement_date)
-                    <span class="text-blue-100">
-                        <i class="fas fa-calendar mr-2"></i> {{ $prestasi->achievement_date->format('d F Y') }}
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold"
+                          style="color:rgba(255,255,255,0.65);font-family:'Plus Jakarta Sans',sans-serif;">
+                        <i class="fas fa-calendar" style="color:#BAE6FD;"></i>
+                        {{ $prestasi->achievement_date->format('d F Y') }}
                     </span>
                 @endif
             </div>
         </div>
     </div>
 
-    <!-- Content Section -->
-    <div class="container mx-auto px-4 py-12">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Main Content -->
+    <div class="max-w-6xl px-6 py-12 mx-auto">
+        <div class="grid gap-8 lg:grid-cols-3">
+
+            {{-- Main Content --}}
             <div class="lg:col-span-2">
-                <!-- Featured Image -->
                 @if($prestasi->image)
-                    <div class="w-full rounded-lg overflow-hidden shadow-lg mb-8">
-                        <img src="{{ asset('storage/' . $prestasi->image) }}" alt="{{ $prestasi->title }}" class="w-full h-auto object-cover">
+                    <div class="mb-8 overflow-hidden shadow-lg rounded-2xl reveal" style="max-height:400px;">
+                        <img src="{{ asset('storage/' . $prestasi->image) }}"
+                             alt="{{ $prestasi->title }}"
+                             class="object-cover w-full h-auto">
                     </div>
                 @endif
 
-                <!-- Description -->
-                <div class="prose prose-lg max-w-none">
-                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Deskripsi</h2>
-                    <div class="text-gray-700 leading-relaxed whitespace-pre-line">
-                        {{ $prestasi->description }}
-                    </div>
+                <div class="p-8 card reveal">
+                    <h2 class="mb-5" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:800;color:#0C4A6E;">Deskripsi</h2>
+                    <div style="font-family:'Inter',sans-serif;font-size:15px;color:#475569;line-height:2;white-space:pre-line;">{{ $prestasi->description }}</div>
                 </div>
             </div>
 
-            <!-- Sidebar -->
+            {{-- Sidebar --}}
             <div class="lg:col-span-1">
-                <div class="bg-blue-50 rounded-lg p-6 sticky top-4">
-                    <h3 class="text-lg font-bold text-gray-900 mb-6">Informasi Prestasi</h3>
-                    
-                    <!-- Category -->
+                <div class="sticky p-6 card top-24 reveal">
+                    <h3 class="mb-5" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:800;color:#0C4A6E;">Informasi Prestasi</h3>
+
                     @if($prestasi->category)
-                        <div class="mb-6">
-                            <p class="text-sm text-gray-600 font-semibold mb-2">Kategori</p>
-                            <p class="text-gray-900">{{ $prestasi->category }}</p>
+                        <div class="pb-4 mb-4" style="border-bottom:1px solid rgba(14,165,233,0.08);">
+                            <p class="text-xs font-bold uppercase tracking-widest mb-1.5"
+                               style="font-family:'Plus Jakarta Sans',sans-serif;color:#94A3B8;">Kategori</p>
+                            <span class="badge-light">{{ $prestasi->category }}</span>
                         </div>
                     @endif
 
-                    <!-- Date -->
                     @if($prestasi->achievement_date)
                         <div class="mb-6">
-                            <p class="text-sm text-gray-600 font-semibold mb-2">Tanggal Pencapaian</p>
-                            <p class="text-gray-900">{{ $prestasi->achievement_date->format('d F Y') }}</p>
+                            <p class="text-xs font-bold uppercase tracking-widest mb-1.5"
+                               style="font-family:'Plus Jakarta Sans',sans-serif;color:#94A3B8;">Tanggal Pencapaian</p>
+                            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:#0C4A6E;font-size:14px;">
+                                {{ $prestasi->achievement_date->format('d F Y') }}
+                            </p>
                         </div>
                     @endif
 
-                    <!-- Back Button -->
-                    <a href="{{ route('prestasi.index') }}" class="inline-block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition">
-                        <i class="fas fa-list mr-2"></i> Lihat Semua Prestasi
+                    <a href="{{ route('prestasi.index') }}"
+                       class="flex items-center justify-center gap-2 w-full py-2.5 px-5 rounded-lg font-bold text-sm transition-all hover:-translate-y-0.5"
+                       style="background:#0EA5E9;color:white;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 4px 12px rgba(14,165,233,0.3);">
+                        <i class="text-xs fas fa-list"></i> Semua Prestasi
                     </a>
                 </div>
             </div>

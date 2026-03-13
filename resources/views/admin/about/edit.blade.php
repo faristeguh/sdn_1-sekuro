@@ -49,52 +49,72 @@
             <div class="grid grid-cols-2 gap-4">
                 <div>
                     <label class="block mb-1 text-xs font-medium text-gray-700">NPSN</label>
-                    <input type="text" id="si_npsn" value="{{ $schoolInfo['npsn'] ?? '60712544' }}"
+                    <input type="text" id="si_npsn" value="{{ $schoolInfo['npsn'] ?? '20318796' }}"
                         class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="block mb-1 text-xs font-medium text-gray-700">Nama Sekolah</label>
-                    <input type="text" id="si_name" value="{{ $schoolInfo['nama_sekolah'] ?? 'MIS TERPADU IBNU SINA' }}"
+                    <input type="text" id="si_name" value="{{ $schoolInfo['nama_sekolah'] ?? 'SD NEGERI 1 SEKURO' }}"
                         class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="block mb-1 text-xs font-medium text-gray-700">Naungan</label>
-                    <input type="text" id="si_naungan" value="{{ $schoolInfo['naungan'] ?? 'Kementerian Agama' }}"
+                    <input type="text" id="si_naungan" value="{{ $schoolInfo['naungan'] ?? 'Kementerian Pendidikan dan Kebudayaan' }}"
                         class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="block mb-1 text-xs font-medium text-gray-700">Jenjang Pendidikan</label>
-                    <input type="text" id="si_jenjang" value="{{ $schoolInfo['jenjang'] ?? 'MI' }}"
+                    <input type="text" id="si_jenjang" value="{{ $schoolInfo['jenjang'] ?? 'SD' }}"
                         class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="block mb-1 text-xs font-medium text-gray-700">Status Sekolah</label>
-                    <input type="text" id="si_status" value="{{ $schoolInfo['status'] ?? 'Swasta' }}"
+                    <input type="text" id="si_status" value="{{ $schoolInfo['status'] ?? 'Negeri' }}"
+                        class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block mb-1 text-xs font-medium text-gray-700">Kepala Sekolah</label>
+                    <input type="text" id="si_kepala" value="{{ $schoolInfo['kepala_sekolah'] ?? 'Nikmah Faizun, S.Pd.' }}"
                         class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="block mb-1 text-xs font-medium text-gray-700">Tanggal Berdiri</label>
-                    <input type="text" id="si_berdiri" value="{{ $schoolInfo['tanggal_berdiri'] ?? '28 Januari 2008' }}"
+                    <input type="text" id="si_berdiri" value="{{ $schoolInfo['tanggal_berdiri'] ?? '1 April 1985' }}"
                         class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="block mb-1 text-xs font-medium text-gray-700">No. SK Pendirian</label>
-                    <input type="text" id="si_sk_pendirian" value="{{ $schoolInfo['sk_pendirian'] ?? 'Kd.11.20/4/PP.03.2/58/2008' }}"
+                    <input type="text" id="si_sk_pendirian" value="{{ $schoolInfo['sk_pendirian'] ?? '421.2/0020/v/76/85' }}"
                         class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="block mb-1 text-xs font-medium text-gray-700">Tanggal Operasional</label>
-                    <input type="text" id="si_operasional" value="{{ $schoolInfo['tanggal_operasional'] ?? '28 Januari 2008' }}"
+                    <input type="text" id="si_operasional" value="{{ $schoolInfo['tanggal_operasional'] ?? '10 Januari 2018' }}"
+                        class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block mb-1 text-xs font-medium text-gray-700">No. SK Operasional</label>
+                    <input type="text" id="si_sk_operasional" value="{{ $schoolInfo['sk_operasional'] ?? 'Perbup Nomor 1 Tahun 2018' }}"
+                        class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block mb-1 text-xs font-medium text-gray-700">Akreditasi</label>
+                    <input type="text" id="si_akreditasi" value="{{ $schoolInfo['akreditasi'] ?? 'A' }}"
+                        class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block mb-1 text-xs font-medium text-gray-700">Tanggal Akreditasi</label>
+                    <input type="text" id="si_tanggal_akreditasi" value="{{ $schoolInfo['tanggal_akreditasi'] ?? '8 Desember 2021' }}"
                         class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div class="col-span-2">
-                    <label class="block mb-1 text-xs font-medium text-gray-700">No. SK Operasional</label>
-                    <input type="text" id="si_sk_operasional" value="{{ $schoolInfo['sk_operasional'] ?? 'kd.11.20/MI/167/08' }}"
+                    <label class="block mb-1 text-xs font-medium text-gray-700">No. SK Akreditasi</label>
+                    <input type="text" id="si_sk_akreditasi" value="{{ $schoolInfo['sk_akreditasi'] ?? '1347/BAN-SM/SK/2021' }}"
                         class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div class="col-span-2">
                     <label class="block mb-1 text-xs font-medium text-gray-700">Alamat Lengkap</label>
-                    <input type="text" id="si_alamat" value="{{ $schoolInfo['alamat'] ?? 'Jl. Raya Bangsri - Keling KM.4, Dukuh Segawe, Desa Jinggotan, Kec. Kembang, Kab. Jepara 59457' }}"
+                    <input type="text" id="si_alamat" value="{{ $schoolInfo['alamat'] ?? 'Desa Sekuro RT. 08 RW. 02, Kec. Mlonggo, Kab. Jepara, Jawa Tengah' }}"
                         class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
             </div>
@@ -155,10 +175,14 @@ document.addEventListener('DOMContentLoaded', function () {
             naungan:             document.getElementById('si_naungan').value,
             jenjang:             document.getElementById('si_jenjang').value,
             status:              document.getElementById('si_status').value,
+            kepala_sekolah:      document.getElementById('si_kepala').value,
             tanggal_berdiri:     document.getElementById('si_berdiri').value,
             sk_pendirian:        document.getElementById('si_sk_pendirian').value,
             tanggal_operasional: document.getElementById('si_operasional').value,
             sk_operasional:      document.getElementById('si_sk_operasional').value,
+            akreditasi:          document.getElementById('si_akreditasi').value,
+            tanggal_akreditasi:  document.getElementById('si_tanggal_akreditasi').value,
+            sk_akreditasi:       document.getElementById('si_sk_akreditasi').value,
             alamat:              document.getElementById('si_alamat').value,
         };
         contentField.value = JSON.stringify(data, null, 2);
@@ -175,7 +199,6 @@ document.addEventListener('DOMContentLoaded', function () {
         schoolInfoFields.classList.toggle('hidden', key !== 'school_info');
 
         if (key === 'school_info') {
-            buildSchoolInfoJson();
             contentField.setAttribute('readonly', true);
             contentField.classList.add('bg-gray-50', 'text-gray-500', 'text-xs');
         } else {
